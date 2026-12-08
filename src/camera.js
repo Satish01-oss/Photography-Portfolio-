@@ -29,7 +29,7 @@ function loosePieces(g) {
 }
 const subset = (g, tris) => { const s = g.clone(), ix = []; tris.forEach(i => ix.push(g.index.array[i], g.index.array[i + 1], g.index.array[i + 2])); s.setIndex(ix); return s; };
 
-export function createCamera(canvas, { onReady } = {}) {
+export function createCamera(canvas, { onReady, frame } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -76,7 +76,7 @@ export function createCamera(canvas, { onReady } = {}) {
   }
 
   let frontGlass = null, spin = [], button = null;
-  new GLTFLoader().load('model/canon-at1.glb', gltf => {
+  new GLTFLoader().load('model/canon-at1.glb?v=2', gltf => {
     gltf.scene.updateMatrixWorld(true);
     const to = new THREE.Matrix4().makeScale(K, K, K).multiply(new THREE.Matrix4().makeTranslation(0, -AXIS_Y, 0));
     let mat = null;
@@ -131,13 +131,18 @@ export function createCamera(canvas, { onReady } = {}) {
   }))));
   const V = () => new THREE.Vector3(), qm = new THREE.Quaternion(), qs = new THREE.Quaternion(), eu = new THREE.Euler();
 
-  const state = { rx: .13, ry: -.4, rz: 0, x: 0, y: -1.3, zoom: 1, fly: 0, explode: 0, lift: 0, iris: .55, press: 0, kick: 0, look: 1, floor: 1, suck: 0, glow: .16 };
+  const state = { rx: .13, ry: -.4, rz: 0, x: 0, y: -1.3, zoom: 1, fly: 0, explode: 0, lift: 0, iris: .55, press: 0, kick: 0, look: 1, floor: 1, suck: 0, glow: .16, hero: 1 };
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-  let fit = 12;
+  let fit = 12, heroFit = 12, heroShift = 0;
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
-    view.aspect = w / h; wide = view.aspect > 1.15; fit = 12 * Math.max(1, (wide ? .86 : .84) / view.aspect); view.updateProjectionMatrix();
+    view.aspect = w / h; const f = frame(); wide = !f.stacked; fit = 12 * Math.max(1, (wide ? .86 : .84) / view.aspect); 
+    // Opening view: the biggest camera and photos that clear the text. u is pixels per scene unit
+    const k = h / (2 * Math.tan(Math.PI / 12)); let u;
+    if (wide) { u = Math.min(k / fit, w * (h <= 560 ? .067 : .1), (h - f.top - 8) / 5.56); heroShift = Math.max(0, f.top - (h / 2 - 2.67 * u)); }
+    else { u = Math.min(w / 4.6, (f.bottom - f.top) / 5.2); heroShift = (f.top + f.bottom) / 2 - h / 2 + .4 * u; }
+    heroFit = k / u; view.updateProjectionMatrix();
   };
   const ray = new THREE.Raycaster();
   size();
@@ -189,7 +194,8 @@ export function createCamera(canvas, { onReady } = {}) {
       if (frontGlass) { const o = 1 - Math.min(1, s.explode * 1.6); frontGlass.material.opacity = o; frontGlass.visible = o > .02; }
       const open = .03 + s.iris * .48; blades.forEach(q => { q.b.position.y = open; q.piv.rotation.z = q.a + (1 - s.iris) * .7; });
       glowMat.opacity = s.glow * (1 - s.explode); floor.material.opacity = s.floor;
-      const far = fit * s.zoom; view.position.set(0, 0, far * Math.pow(1.02 / far, s.fly));
+      const far = (fit + (heroFit - fit) * s.hero) * s.zoom, cw = canvas.clientWidth, ch = canvas.clientHeight;
+      if (Math.abs(heroShift * s.hero) > .1) view.setViewOffset(cw, ch, 0, -heroShift * s.hero, cw, ch); else if (view.view?.enabled) view.clearViewOffset(); view.position.set(0, 0, far * Math.pow(1.02 / far, s.fly));
       drawPrints(t); renderer.render(scene, view);
     }
   };

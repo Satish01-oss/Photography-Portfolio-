@@ -91,11 +91,13 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 
 /* ---------- Camera ---------- */
 const stage = $('.stage'), canvas = $('.cam'), button = $('.shutter');
+const stackedQ = matchMedia('(max-aspect-ratio: 23/20)'), stacked = () => stackedQ.matches; // text above and below the camera, not beside it
+const heroBox = () => { const h = $('.h-right'), b = $('.hero-shutter'); return stacked() ? { stacked: true, top: h.offsetTop + h.offsetHeight, bottom: b.offsetTop - 8 } : { stacked: false, top: 66 }; };
 let cam = null, modelReady; const ready = new Promise(r => { modelReady = r; });
-try { cam = createCamera(canvas, { onReady: () => modelReady() }); } catch (e) { console.warn('3D camera unavailable', e); modelReady(); }
+try { cam = createCamera(canvas, { onReady: () => modelReady(), frame: heroBox }); } catch (e) { console.warn('3D camera unavailable', e); modelReady(); }
 const S = cam ? cam.state : { iris: .55, y: 0 };
-if (innerWidth < innerHeight) S.y = -.75;
-const heroY = S.y, heroRy = S.ry, heroRx = S.rx;
+const heroY = () => stacked() ? -.75 : -1.3; S.y = heroY();
+const heroRy = S.ry, heroRx = S.rx;
 const deck = ['newborn_07', 'maternity_37', 'kids_43', 'wedding_08', 'kids_17', 'newborn_38', 'fashion_18', 'maternity_04', 'sibling_17', 'newborn_23'];
 cam?.preload(deck.map(small));
 let fired = 0;
@@ -113,7 +115,8 @@ if (cam) {
   const nx = e => [e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)];
   addEventListener('pointermove', e => { if (e.pointerType === 'touch' || scrollY > stageEnd) return; const [x, y] = nx(e); cam.point(x, -y); canvas.style.cursor = scrollY < innerHeight * .4 && cam.hit(x, y) ? 'pointer' : ''; }, { passive: true });
   canvas.addEventListener('click', e => { if (scrollY < innerHeight * .4 && cam.hit(...nx(e))) fire(); });
-  addEventListener('resize', cam.size);
+  addEventListener('resize', () => { cam.size(); if (scrollY < 5) S.y = heroY(); });
+  document.fonts.ready.then(cam.size);
 }
 
 /* ---------- Scroll story ---------- */
@@ -160,14 +163,14 @@ function navState() {
 
 if (!still) document.fonts.ready.then(() => {
   const splitB = SplitText.create('.story-b', { type: 'words' }), splitA = SplitText.create('.story-a', { type: 'lines', mask: 'lines' });
-  const tall = () => innerWidth < innerHeight;
+  const tall = stacked;
   gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } })
     .to({}, { duration: 10 }, 0)
-    .to('.h-left', { x: () => -innerWidth * (mob() ? 1 : .6), duration: 1.3, ease: 'power2.in' }, .1).to('.h-right', { x: () => innerWidth * (mob() ? 1 : .6), duration: 1.3, ease: 'power2.in' }, .1)
+    .to('.h-left', { x: () => -innerWidth * (stacked() ? 1 : .6), duration: 1.3, ease: 'power2.in' }, .1).to('.h-right', { x: () => innerWidth * (stacked() ? 1 : .6), duration: 1.3, ease: 'power2.in' }, .1)
     .to('.fade-in', { y: 50, autoAlpha: 0, duration: .7, ease: 'power1.in' }, 0)
     .fromTo(S, { suck: 0 }, { suck: 1, duration: 1.3, ease: 'power1.in', immediateRender: false }, 0)
     // It opens up
-    .fromTo(S, { ry: heroRy, rx: heroRx, y: heroY, x: 0, zoom: 1, explode: 0, lift: 0, look: 1, floor: 1 }, { ry: -1.02, rx: .34, y: () => tall() ? .6 : -.35, x: () => tall() ? 1.15 : .75, zoom: () => tall() ? 1.42 : 1.06, explode: 1, lift: 1, look: .25, floor: 0, duration: 2.3, immediateRender: false }, .9)
+    .fromTo(S, { ry: heroRy, rx: heroRx, y: heroY, x: 0, zoom: 1, explode: 0, lift: 0, look: 1, floor: 1, hero: 1 }, { ry: -1.02, rx: .34, y: () => tall() ? .6 : -.35, x: () => tall() ? 1.15 : .75, zoom: () => tall() ? 1.42 : 1.06, explode: 1, lift: 1, look: .25, floor: 0, hero: 0, duration: 2.3, immediateRender: false }, .9)
     .set('.story-a', { visibility: 'visible' }, 1.9)
     .fromTo(splitA.lines, { yPercent: 115 }, { yPercent: 0, duration: .7, stagger: .12, ease: 'power3.out' }, 1.95)
     .to(splitA.lines, { yPercent: -115, duration: .4, stagger: .06, ease: 'power2.in' }, 3.35)
