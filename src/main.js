@@ -10,7 +10,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = f => `img/s/${f}.webp`, large = f => `img/l/${f}.webp`;
 const clamp = gsap.utils.clamp, mob = () => innerWidth <= 820;
-const SETTLE = still ? 0 : 14; // how many wall photos fly out of the lens
+const SETTLE = still ? 0 : innerWidth < 560 ? 8 : mob() ? 12 : 14; // how many wall photos fly out of the lens
 let io = null, watching = false, landed = false, lenis = null;
 if (!still) root.classList.add('motion');
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -49,7 +49,7 @@ search.oninput = filter;
 $('button', empty).onclick = () => { search.value = ''; chips.firstChild.click(); };
 layout();
 if (!still) {
-  gsap.set(pins.slice(SETTLE).map(p => p.inner), { y: 70, opacity: 0 });
+  gsap.set(pins.slice(SETTLE).map(p => p.inner), { y: mob() ? 0 : 70, opacity: 0 });
   io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { reveal(pins.find(p => p.el === e.target)); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
 }
 
@@ -80,10 +80,10 @@ box.onkeydown = e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'Arrow
 box.onclose = () => { document.body.style.overflow = ''; lenis?.start(); };
 
 /* ---------- Smooth scroll ---------- */
-if (!still) { lenis = new Lenis({ lerp: .11, prevent: n => !!n.closest?.('.pinbox') }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+if (!still) { lenis = new Lenis({ lerp: .11, syncTouch: true, syncTouchLerp: .09, touchInertiaMultiplier: 28, prevent: n => !!n.closest?.('.pinbox, .chips') }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault();
-  const y = t.id === 'top' ? 0 : t.id === 'photos' ? t.offsetTop : t.getBoundingClientRect().top + scrollY, skip = a.className === 'skip';
+  const y = t.id === 'top' ? 0 : t.id === 'photos' && !still ? stageEnd : t.getBoundingClientRect().top + scrollY, skip = a.className === 'skip';
   // "See the photos" plays the whole camera sequence on the way down
   lenis && !skip ? lenis.scrollTo(y, { duration: t.id === 'photos' && scrollY < y ? 5.5 : 1.8, easing: k => -(Math.cos(Math.PI * k) - 1) / 2 }) : scrollTo(0, y);
   if (skip) search.focus({ preventScroll: true });
@@ -125,29 +125,31 @@ const passers = still ? [] : ['maternity_48', 'kids_44', 'newborn_42', 'pre_13',
   return { d, a: k * 2.399 + .5, t0: .445 + k * .0165, tilt: ((k * 37) % 23) - 11 };
 });
 const wall = $('.wall'), wallHead = $('.wall-head');
-let P = 0, gridTop = 0, gridLeft = 0, stageEnd = 1;
-const measure = () => { gridTop = wall.offsetTop + grid.offsetTop; gridLeft = grid.offsetLeft; stageEnd = Math.max(1, stage.offsetHeight - innerHeight); };
+// stageEnd: where the wall lets go and scrolls. storyLen: the full length of the story (phones let go a little before its end)
+let P = 0, gridTop = 0, gridLeft = 0, stageEnd = 1, storyLen = 1, resting = false;
+const sticky = $('.sticky'), land = () => mob() ? .87 : 1;
+const measure = () => { gridTop = grid.offsetTop; gridLeft = grid.offsetLeft; stageEnd = Math.max(1, stage.offsetHeight - sticky.offsetHeight); storyLen = stageEnd / land(); resting = false; };
 const easeIO = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
 function paint() {
-  const y = scrollY; P = clamp(0, 1, y / stageEnd);
+  const y = scrollY, past = y > stageEnd + innerHeight; P = clamp(0, 1, y / storyLen);
+  if (past && resting) return; resting = past; // nothing here moves once you are down the wall
   passers.forEach(o => {
     const k = (P - o.t0) / .15; if (k <= 0 || k >= 1) { o.d.style.visibility = 'hidden'; return; }
     const s = .05 * Math.pow(28, k), D = Math.max(innerWidth, innerHeight) * .8;
     o.d.style.visibility = 'visible'; o.d.style.opacity = Math.min(1, k * 7);
     o.d.style.transform = `translate3d(${Math.cos(o.a) * D * s}px,${Math.sin(o.a) * D * s * .8}px,0) rotate(${o.tilt * (1 + k)}deg) scale(${s})`;
   });
-  // Hold the wall in place on screen while the photos land on it
-  const hold = Math.max(0, stageEnd - y), vis = P > .7;
-  wall.style.visibility = vis ? '' : 'hidden'; wall.style.transform = hold && vis ? `translate3d(0,${-hold}px,0)` : '';
-  wallHead.style.opacity = clamp(0, 1, (P - .85) / .07);
-  if (P > .97 && !watching) { watching = true; pins.slice(SETTLE).forEach(p => io.observe(p.el)); }
+  // CSS position:sticky holds the wall while the photos land on it
+  const m = mob(); wall.style.visibility = P > .7 ? '' : 'hidden';
+  wallHead.style.opacity = clamp(0, 1, (P - (m ? .77 : .85)) / .07);
+  if (P > land() - .03 && !watching) { watching = true; pins.slice(SETTLE).forEach(p => io.observe(p.el)); }
   if (P < .7 && !search.value && cat === 'All') landed = false;
   for (let i = 0; i < SETTLE; i++) {
-    const p = pins[i], k = landed ? 1 : clamp(0, 1, (P - .715 - i * .0075) / .18), st = p.inner.style;
+    const p = pins[i], k = landed ? 1 : clamp(0, 1, (P - .715 - i * (m ? .005 : .0075)) / (m ? .1 : .18)), st = p.inner.style;
     if (k <= 0) { st.visibility = 'hidden'; continue; } st.visibility = '';
     if (k >= 1) { if (st.transform) { st.transform = ''; p.el.style.zIndex = ''; } continue; }
     const e = easeIO(k), arc = Math.sin(Math.PI * e) * (i % 2 ? 1 : -1);
-    const dx = innerWidth / 2 - (gridLeft + p.x + p.w / 2), dy = innerHeight / 2 - (gridTop + p.y + p.h / 2 - Math.max(y, stageEnd));
+    const dx = innerWidth / 2 - (gridLeft + p.x + p.w / 2), dy = innerHeight / 2 - (gridTop + p.y + p.h / 2 - Math.max(0, y - stageEnd));
     p.el.style.zIndex = 40 - i;
     st.transform = `translate3d(${dx * (1 - e) - dy * arc * .35}px,${dy * (1 - e) + dx * arc * .35}px,0) rotate(${(i % 2 ? 1 : -1) * 34 * (1 - e)}deg) scale(${.02 + .98 * e + Math.sin(Math.PI * e) * .5})`;
   }
@@ -164,7 +166,7 @@ function navState() {
 if (!still) document.fonts.ready.then(() => {
   const splitB = SplitText.create('.story-b', { type: 'words' }), splitA = SplitText.create('.story-a', { type: 'lines', mask: 'lines' });
   const tall = stacked;
-  gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } })
+  gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: stage, start: 'top top', end: () => { measure(); return '+=' + storyLen; }, scrub: true, invalidateOnRefresh: true } })
     .to({}, { duration: 10 }, 0)
     .to('.h-left', { x: () => -innerWidth * (stacked() ? 1 : .6), duration: 1.3, ease: 'power2.in' }, .1).to('.h-right', { x: () => innerWidth * (stacked() ? 1 : .6), duration: 1.3, ease: 'power2.in' }, .1)
     .to('.fade-in', { y: 50, autoAlpha: 0, duration: .7, ease: 'power1.in' }, 0)
@@ -200,7 +202,7 @@ if (!still) document.fonts.ready.then(() => {
 
 /* ---------- Frame loop ---------- */
 measure(); ScrollTrigger.addEventListener('refresh', measure);
-gsap.ticker.add(t => { if (!still) paint(); navState(); if (cam && scrollY < (still ? innerHeight : stageEnd * .6)) cam.render(still ? 0 : t); });
+gsap.ticker.add(t => { if (!still) paint(); navState(); if (cam && scrollY < (still ? innerHeight : storyLen * .6)) cam.render(still ? 0 : t); });
 let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; layout(); } measure(); });
 addEventListener('load', () => { measure(); ScrollTrigger.refresh(); });
 
