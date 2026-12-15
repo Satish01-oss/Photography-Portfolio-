@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c3d2db">
+<title>Design system · Shashiclicks</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238a1025'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23c3d2db'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fonts" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&family=Ibarra+Real+Nova:wght@400;500&display=swap" rel="stylesheet">
+<link id="foundation" rel="stylesheet" href="site/css/style.css">
+<style>
+/* The guide inherits the original palette, type, buttons, inputs and image viewer. */
+:root { scroll-padding-top: 84px; --rule: 1px solid var(--line); --space: clamp(64px,8vw,128px) }
+body { font-variant-numeric: lining-nums }
+button, select { cursor:pointer }
+button { background:none; border:none; padding:0 }
+select { font:inherit; font-size:1rem; color:var(--text); background:white; padding:0 12px; border:1px solid var(--soft); border-radius:6px; height:44px; max-width:100% }
+[hidden] { display:none!important }
+a { text-underline-offset:4px }
+:where(main,footer) p { max-width:64ch }
+h2 { font-size:clamp(2.6rem,5vw,4.6rem); line-height:1 }
+h3 { margin:0 }
+h4 { font-weight:600; font-size:1rem }
+small,.note { font-size:.92rem; color:var(--soft); line-height:1.48 }
+svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.btn { gap:10px }
+.wrap { width:min(100% - var(--pad)*2, 1520px); margin-inline:auto }
+.flex { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+.split { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,88px) }
+.two>* { min-width:0 }
+.group { margin-top:clamp(36px,4.5vw,72px) }
+.group>h3,.group>p,h3+.note { margin-bottom:16px }
+.chapter { padding-block:var(--space); border-bottom:var(--rule) }
+.heading { display:flex; align-items:end; justify-content:space-between; gap:18px; margin-bottom:40px; flex-wrap:wrap }
+.heading p { max-width:42ch; color:var(--soft) }
+.top { position:sticky; top:0; z-index:20; background:#f2f5f6f5; border-bottom:var(--rule) }
+.top .wrap { display:grid; align-items:center; grid-template-columns:1fr auto 1fr; padding-block:16px; gap:18px }
+.top .btn { justify-self:end }
+.top nav { display:flex; gap:clamp(18px,2.3vw,32px) }
+.top nav a { text-decoration:none; font-weight:500; padding-block:9px; background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat; transition:background-size .35s }
+.top nav :is(a:hover,a[aria-current]) { background-size:100% 1.5px }
+#toggle { display:none }
+#intro { background:radial-gradient(120% 90% at 50% 28%,#dde7ec 0,var(--sky) 52%,#a5b9c6 100%); overflow:clip }
+#intro .wrap { display:grid; grid-template-columns:43% 57%; align-items:center; padding-block:clamp(50px,5vw,90px) }
+#intro h1 { font-size:clamp(5rem,10.7vw,11.5rem); line-height:.85; letter-spacing:-.045em; margin:0 0 32px -.035em }
+#intro p { max-width:34ch; margin-bottom:38px }
+#intro .shutter { min-height:48px; margin-left:6px; font-size:1rem }
+#intro .dot { width:44px; height:44px }
+.prints { position:relative; width:100%; aspect-ratio:1.62 }
+.prints img { position:absolute; height:auto; border:clamp(6px,.8vw,14px) solid #fff; box-shadow:0 1px 3px #0b10144d,0 16px 26px -8px #17222a55; transform:rotate(var(--angle)) }
+#print-wide { width:77%; right:3%; top:4%; --angle:6deg }
+#print-tall { width:34%; left:1%; bottom:-1%; --angle:-10deg }
+.swatches { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:24px 16px }
+.swatch { display:grid; gap:4px; text-align:left; align-content:start; min-width:0 }
+.swatch i { display:flex; align-items:end; justify-content:end; padding:14px; aspect-ratio:1.38; background-color:white; background-image:linear-gradient(var(--colour),var(--colour)); border-radius:10px; box-shadow:inset 0 0 0 1px #17222a20; margin-bottom:9px; transition:transform .25s }
+.swatch:hover i { transform:translateY(-4px) }
+.swatch svg { color:var(--symbol); width:17px; height:17px }
+.swatch b { font-weight:600 }
+.swatch small { font-variant-numeric:tabular-nums }
+details { border-block-start:var(--rule) }
+summary { cursor:pointer; font-weight:600; padding:18px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary::after { content:'+'; font-size:1.4rem; font-weight:400 }
+details[open]>summary::after { content:'−' }
+details>p { padding-bottom:24px }
+.finishes { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:24px }
+.finish { height:124px; border-radius:10px; margin-bottom:10px }
+.camera-finish { background:radial-gradient(120% 90% at 50% 28%,#dde7ec 0,var(--sky) 52%,#a5b9c6 100%) }
+.ink-finish { background:radial-gradient(circle,#1d2932 0,var(--ink) 46%) }
+.brass-finish { background:var(--sky); display:grid; place-items:center }
+.brass-finish .dot { width:60px; height:60px }
+#notice { position:fixed; z-index:60; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:white; padding:12px 22px; border-radius:6px; width:max-content; max-width:90% }
+#notice:empty { display:none }
+.type-row { display:grid; grid-template-columns:minmax(190px,1fr) 2fr; gap:24px; padding:26px 0; align-items:center; border-top:var(--rule) }
+.type-row small { display:block; margin-top:5px }
+.type-row>div:last-child { overflow-wrap:anywhere }
+.display { font:400 clamp(2.2rem,5.5vw,5.4rem)/1.04 var(--serif); letter-spacing:-.02em; text-wrap:balance }
+.quote { font:400 clamp(1.7rem,3.3vw,3rem)/1.15 var(--serif); letter-spacing:-.02em }
+.reverse { background:var(--red); color:white }
+.reverse :focus-visible { outline-color:white }
+.reverse small,.reverse .note { color:#f2cdd3 }
+.type-close { padding:36px var(--pad); container-type:inline-size }
+.type-close p { font:400 clamp(2rem,2.8vw,3rem)/1.05 var(--serif); letter-spacing:-.02em; margin-bottom:18px }
+.type-close .footer-sample { display:block; font:800 16cqw/1 var(--sans); letter-spacing:-.045em; text-align:center; background:linear-gradient(#fff0de 5%,#ffbeae 46%,#f6878ca6 80%,#ed66821f); background-clip:text; color:transparent; margin-top:16px }
+.panel { background:#fff; padding:clamp(16px,2vw,36px); border-radius:12px }
+.stages { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+.stage-demo { display:flex; flex-direction:column; align-items:start; gap:18px; justify-content:space-between; background:white; border-radius:12px; padding:26px }
+.stage-demo.reverse { background:var(--red) }
+.stage-demo p { font-weight:600 }
+.stage-demo .flex { gap:16px }
+.demo-hover.btn-solid { background:var(--red) }
+.demo-hover.btn-line { background:var(--text); color:white; box-shadow:none }
+.demo-hover.btn-pale { background:var(--sky); color:var(--text) }
+button:disabled { cursor:default; opacity:.55 }
+.tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-block:20px }
+.tile { position:relative; aspect-ratio:3/2; border-radius:12px; overflow:hidden; cursor:zoom-in }
+.tile img { position:absolute; inset:0; transition:scale .9s cubic-bezier(.2,.8,.2,1) }
+.tile .pin-cap { text-align:left }
+.tile:focus-visible { outline-width:3px }
+.tile:focus-visible .pin-cap { opacity:1 }
+@media (hover:hover) {
+ .tile:hover img { scale:1.045 }
+ .tile:hover .pin-cap { opacity:1 }
+}
+@media (hover:none) { .tile .pin-cap { opacity:1 } }
+#filters { margin:14px 0 0; padding-inline:0; gap:8px }
+#gallery-search { width:min(100%,380px) }
+#gallery-empty { padding-block:24px }
+#gallery-empty button { text-decoration:underline }
+.sample-form label { display:grid; gap:6px; font-size:1rem; font-weight:600; margin:16px 0 }
+.sample-form input { border:1px solid var(--soft); padding:0 14px; height:48px; border-radius:6px; width:100%; font-weight:400 }
+.sample-form [aria-invalid=true] { border-color:var(--red) }
+.error { color:var(--red); font-weight:500 }
+.error:empty { display:none }
+body:has(dialog[open]) { overflow:hidden }
+#pricing::backdrop { background:#0b1014d9 }
+.story-card img { aspect-ratio:3/2; height:auto }
+.story-card figcaption { max-width:none }
+.story-card a { display:inline-flex; align-items:center; gap:8px; min-height:44px }
+.package { border-block:var(--rule); padding:22px 0; margin-top:26px }
+.package p { margin:8px 0 18px }
+.comparison { position:relative; overflow:hidden; aspect-ratio:3/2; margin-bottom:12px; background:var(--sky) }
+.comparison img { position:absolute; inset:0 }
+.comparison img:first-child { filter:grayscale(1) }
+.comparison img+img { clip-path:inset(0 0 0 var(--pos,50%)) }
+.comparison::after { content:""; position:absolute; width:2px; background:white; inset:0 auto 0 var(--pos,50%); box-shadow:0 0 4px #0007 }
+.comparison span { position:absolute; top:12px; left:12px; background:var(--ink); color:white; font-size:14px; padding:4px 10px; border-radius:5px }
+.comparison span:last-child { right:12px; left:auto }
+input[type=range] { accent-color:var(--red); height:44px; cursor:pointer; min-width:0; margin:0 }
+#compare { flex:1 }
+.steps { list-style:none; padding:0; margin:20px 0 }
+.steps li { position:relative; padding:0 0 22px 24px; border-left:1px solid var(--soft) }
+.steps li:last-child { border-color:transparent }
+.steps li::before { content:""; position:absolute; top:6px; left:-6px; width:11px; height:11px; border-radius:50%; background:var(--red) }
+.steps p { color:var(--soft) }
+.ruler { display:grid; grid-template-columns:52px 144px 1fr; align-items:center; gap:16px; min-height:44px; border-top:var(--rule) }
+.ruler i { display:block; background:var(--red); height:12px; width:var(--length) }
+.anatomy { align-self:start }
+.anatomy figure { margin:12px 0; padding:24px; background:#dfe7eb; border:1px dashed var(--soft); text-align:center }
+.anatomy figure div { display:grid; grid-template-columns:1fr 1fr; gap:18px; background:var(--sky) }
+.anatomy figure i { background:white; border-radius:12px; padding:32px 0; font-style:normal }
+#motion { color:white; background:var(--ink) }
+#motion .heading p,#motion .note { color:var(--sky) }
+#motion :focus-visible { outline-color:white }
+#motion .btn-line:hover { color:var(--ink); background:white }
+.motion-photo { aspect-ratio:3/2; align-self:center; overflow:hidden }
+.motion-photo img { display:block }
+#motion h3 { margin:18px 0 }
+#motion-controls { display:grid; margin-bottom:20px }
+#motion-controls button { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #ffffff40; gap:8px; text-align:left; min-height:58px }
+#motion-controls button[aria-pressed=true] { font-weight:600; text-decoration:underline; text-underline-offset:5px }
+#motion-controls small { color:var(--sky) }
+#reduce { width:20px; height:20px; accent-color:var(--red) }
+#preview { border:none }
+.viewport { background:#dfe7eb; margin-top:22px; padding:28px; border-radius:12px; overflow:hidden }
+#screen { position:relative; margin:auto; box-shadow:0 5px 26px #0b10141c; background:var(--pale) }
+#sample { display:block; border:0; transform-origin:top left; background:var(--pale) }
+#preview-controls button { padding:0 14px; min-height:44px; font-size:16px; font-weight:500; border-radius:6px; background:#dfe7eb }
+#preview-controls button[aria-pressed=true] { background:var(--text); color:white }
+#preview-controls { gap:8px }
+#gridlines { position:absolute; inset:0; pointer-events:none; display:grid; z-index:1 }
+#gridlines i { background:#8a10251c; border-inline:1px solid #8a102542 }
+.metrics { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:22px }
+.metrics div { border-top:var(--rule); padding-block:12px }
+.metrics dt { font-size:.94rem; color:var(--soft) }
+.metrics dd { font-size:1.18rem; font-weight:600 }
+#page-end { padding-block:64px }
+#page-end .display { margin-bottom:24px }
+@media(max-width:1040px) {
+ .top .wrap { display:flex; justify-content:space-between; padding-block:12px; gap:12px }
+ #toggle { display:inline-flex; margin-left:auto; align-items:center; gap:6px; min-height:44px }
+ .top nav { position:absolute; inset:100% 0 auto; padding:16px var(--pad) 26px; background:var(--pale); box-shadow:0 16px 22px #0b10141c; flex-direction:column; align-items:start; gap:4px; max-height:75svh; overflow:auto }
+ #toggle[aria-expanded=false]+nav { display:none }
+ .swatches { grid-template-columns:repeat(4,1fr) }
+ .stages { grid-template-columns:1fr }
+ .stage-demo { display:grid; grid-template-columns:1fr 1fr; align-items:center }
+ .stage-demo .flex { grid-row:1 / 3; grid-column:2 }
+ .metrics { grid-template-columns:repeat(3,1fr) }
+}
+@media(max-width:820px) {
+ .two { grid-template-columns:1fr; gap:36px }
+ .type-row { grid-template-columns:1fr; gap:14px }
+ .heading { margin-bottom:26px }
+ .heading p { max-width:60ch }
+ .tiles { grid-template-columns:repeat(2,1fr); gap:10px }
+ .tile { border-radius:10px }
+ #intro .wrap { grid-template-columns:1fr 1.15fr }
+ #intro h1 { font-size:11vw }
+ .swatches { grid-template-columns:repeat(3,1fr); gap:20px 12px }
+ .stage-demo { padding:18px }
+ .ruler { grid-template-columns:46px 144px 1fr; gap:10px }
+ .ruler small { font-size:.85rem }
+ .viewport { padding:12px }
+ .type-close { padding:24px }
+}
+@media(max-width:640px) {
+ #intro .wrap { grid-template-columns:1fr; padding-block:42px 34px; gap:30px }
+ #intro h1 { font-size:clamp(4.7rem,17vw,6rem); margin-bottom:20px }
+ #intro p { font-size:1rem; max-width:32ch; margin:0 }
+ #intro .shutter { position:absolute; bottom:36px }
+ #intro .wrap { position:relative; padding-bottom:116px }
+ .prints { width:96%; margin:auto }
+ .top .btn { padding:0 10px; font-size:15px }
+ .top .wrap { gap:14px }
+ .stage-demo { display:flex; align-items:start }
+ .finishes { grid-template-columns:1fr }
+ .swatches { grid-template-columns:repeat(2,1fr) }
+ .metrics { grid-template-columns:1fr 1fr }
+ .tile .pin-cap { font-size:.85rem; padding:28px 8px 8px }
+ .ruler { padding-block:8px }
+ .viewport { padding:6px }
+ .type-close p { font-size:clamp(1.3rem,5.4vw,1.8rem) }
+}
+@media(max-width:400px) {
+ .top .btn svg,#toggle svg { display:none }
+ .top .wrap { gap:10px }
+ .top .brand { font-size:1.08rem }
+ .top .btn { padding:0 8px }
+ #toggle { font-size:.95rem }
+ .ruler { grid-template-columns:46px 1fr }
+ .ruler small { grid-column:2 }
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after { transition:none!important; animation:none!important }
+ .tile:hover img,.swatch:hover i { transform:none; scale:1 }
+}
+html[data-still] * { transition:none!important; animation:none!important }
+html[data-still] .tile:hover img,html[data-still] .swatch:hover i { transform:none; scale:1 }
+</style>
+</head>
+<body id="start">
+<a class="skip" href="#colours">Skip to the palette</a>
+<header class="top">
+  <div class="wrap">
+    <a href="#start" class="brand">Shashiclicks</a>
+    <button id="toggle" aria-expanded="false" aria-controls="contents">Menu <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+    <nav id="contents" aria-label="Design guide">
+      <a href="#colours">Colours</a><a href="#type">Typography</a><a href="#components">Components</a><a href="#spacing">Spacing</a><a href="#motion">Motion</a>
+    </nav>
+    <a class="btn btn-line" href="#preview"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Live preview</a>
+  </div>
+</header>
+<main>
+<section id="intro">
+  <div class="wrap">
+    <div>
+      <h1>Design<br>system.</h1>
+      <p>A working guide to the type, colour and movement of Shashiclicks.</p>
+      <button class="shutter" id="shuffle"><span class="dot" aria-hidden="true"></span>Press the shutter</button>
+    </div>
+    <div class="prints" aria-live="polite">
+      <img id="print-wide" src="site/img/s/maternity_48.webp" width="560" height="373" alt="A red gown caught in the air">
+      <img id="print-tall" src="site/img/s/newborn_07.webp" width="560" height="840" alt="A mother cradling her newborn">
+    </div>
+  </div>
+</section>
+<section id="colours" class="wrap chapter">
+  <div class="heading"><h2>Colours</h2><p>Select a swatch to copy its hex value.</p></div>
+  <div id="palette" class="swatches"></div>
+  <details class="group">
+    <summary>Supporting colours, overlays and finishes</summary>
+    <div id="extras" class="swatches"></div>
+    <div class="finishes group">
+      <div><div class="finish camera-finish"></div><h3>Camera light</h3><small>Radial at 50% 28% · #DDE7EC, sky at 52%, #A5B9C6</small></div>
+      <div><div class="finish brass-finish"><div class="dot"></div></div><h3>Shutter</h3><small>60 px · #E7C88F, brass at 55%, #7F5A1E</small></div>
+      <div><div class="finish ink-finish"></div><h3>Inside the lens</h3><small>Radial · #1D2932 to ink at 46%</small></div>
+    </div>
+  </details>
+  <details><summary>Text contrast on solid backgrounds</summary>
+    <p>Dark text on pale measures 14.76:1. Soft text on pale measures 7.17:1. White on burgundy measures 9.63:1. Brass on pale measures 2.94:1, so reserve it for decorative details.</p>
+  </details>
+</section>
+<section id="type" class="wrap chapter">
+  <div class="heading"><h2>Typography</h2><p>Ibarra Real Nova for the stories. Hanken Grotesk for names, controls and the details between photographs.</p></div>
+  <div class="type-row"><div><h3>Editorial title</h3><small>Ibarra Real Nova 400 · 1.04<br>35.2–86.4 px · −0.02em</small></div><div class="display">They grow up.<br>Photos don’t.</div></div>
+  <div class="type-row"><div><h3>Section title</h3><small>Ibarra Real Nova 400 · 1.0<br>41.6–73.6 px · 5vw</small></div><div><h2>The wall</h2></div></div>
+  <div class="type-row"><div><h3>Quotation</h3><small>Ibarra Real Nova 400 · 1.15<br>27.2–48 px · 3.3vw</small></div><div class="quote">“Shashi knows the right moment to click.”</div></div>
+  <div class="type-row"><div><h3>Wordmark</h3><small>Hanken Grotesk 800 · 20 px · −0.03em</small></div><div class="brand">Shashiclicks</div></div>
+  <div class="type-row"><div><h3>Profile and caption</h3><small>Hanken Grotesk 600 · 18.4 px<br>Body 400 · 17 px / 1.55</small></div><div><h3>Shashi and Neelam Patel</h3><p>Maternity, newborn and family photography in Hyderabad.</p><small>Supporting text · 14.4 px</small></div></div>
+  <div class="type-row"><div><h3>Navigation and actions</h3><small>Hanken Grotesk 500 · 17 px<br>Button 600 · 16 px</small></div><div class="flex"><span style="font-weight:500">Home · Services · Awards · Gear · Blog · Careers · Contact</span><a class="btn btn-line" href="site/index.html" target="_blank" rel="noopener">See the transparent navbar</a><a class="btn btn-line" href="site/index.html#process" target="_blank" rel="noopener">See the WhatsApp button</a><a class="btn btn-line" href="site/services/index.html#catalogue" target="_blank" rel="noopener">See all services</a></div></div>
+  <div class="type-row"><div><h3>Services</h3><small>Hero prints settle into service cards on scroll<br>Illustrated packages · Draggable photo comparison</small></div><div class="flex">
+    <a class="btn btn-line" href="site/services/index.html" target="_blank" rel="noopener">View the full-height hero</a>
+    <a class="btn btn-line" href="site/services/index.html#pricing" target="_blank" rel="noopener">View package cards</a>
+    <a class="btn btn-line" href="site/services/index.html#comparison" target="_blank" rel="noopener">Try the comparison</a>
+  </div></div>
+  <div class="type-close reverse"><p>Come and sit for us.</p><small>Footer invitation · Ibarra Real Nova 400. The <a href="site/index.html#contact" target="_blank" rel="noopener">shared footer</a> closes with a cream-to-rose wordmark in Hanken Grotesk 800.</small><span class="footer-sample">Shashiclicks</span></div>
+</section>
+<section id="components" class="wrap chapter">
+  <div class="heading"><h2>Components</h2><p>Try the controls with a pointer or keyboard. Sample inquiries stay in this browser.</p></div>
+  <div class="split"><h3>Buttons</h3><label class="flex">Show state <select id="button-state"><option>Default</option><option>Hover</option><option>Pressed</option><option>Focus</option><option>Disabled</option></select></label></div>
+  <div class="stages" style="margin-top:20px">
+    <div class="stage-demo"><p>Primary</p><div class="flex"><button class="btn btn-solid" data-jump="photos">See the photos</button></div><small>48 px high · 24 px sides · 6 px radius</small></div>
+    <div class="stage-demo"><p>Outline</p><div class="flex"><button class="btn btn-line" data-jump="inquiry">Book a shoot</button></div><small>44 px high · 18 px sides · 1.5 px inset</small></div>
+    <div class="stage-demo reverse"><p>On burgundy</p><div class="flex"><button class="btn btn-pale" data-jump="inquiry">Send an inquiry</button></div><small>48 px high · 24 px sides · 6 px radius</small></div>
+  </div>
+  <div class="group" id="photos">
+    <div class="split"><h3>Gallery cards</h3><label id="gallery-search" class="search">
+      <span class="vh">Search sample photos</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input type="search" id="query" placeholder="Search twins, gown, bubbles…">
+    </label></div>
+    <div class="chips" id="filters" role="group" aria-label="Sample gallery filters"></div>
+    <div id="tiles" class="tiles"></div>
+    <p id="gallery-empty" hidden>No photos match that. <button id="clear">Show all photos</button></p>
+    <p class="note">Select a card to open the viewer. These 3:2 samples use 12 px corners and an 18 px gap. At 820 px and below both become 10 px. The original wall keeps each photograph’s natural proportions.</p>
+  </div>
+  <div class="two group">
+    <div>
+      <h3>Editorial card</h3>
+      <p class="note">Square corners · 18 px to caption · 4 px between title and text</p>
+      <figure class="story-card">
+        <img src="site/img/s/sibling_28.webp" alt="Two children on a bench reaching for soap bubbles" loading="lazy">
+        <figcaption><h3>Bubbles on the bench</h3><p>A sibling session outdoors in Hyderabad.</p><a href="#photos" id="open-story">View photograph <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></figcaption>
+      </figure>
+      <section class="package"><h3>Photography and film</h3><p>Compare edited portraits, a short film and album options for a family session.</p><button id="package-button" class="btn btn-solid">View packages</button></section>
+    </div>
+    <div>
+      <h3 id="inquiry">Inquiry form</h3>
+      <p class="note">48 px fields · 14 px inset · 6 px label gap · 16 px between fields</p>
+      <div class="panel" id="form-panel"></div>
+      <p class="note" style="margin-top:14px">Try an empty submission to see validation. Use sample details to preview the sending and completion states.</p>
+    </div>
+  </div>
+  <div class="two group">
+    <div>
+      <h3>Before and after</h3><p class="note">Drag the slider or use arrow keys. This example removes colour from one side of the same photograph.</p>
+      <div class="comparison">
+        <img src="site/img/s/pre_27.webp" loading="lazy" alt="A couple under pink arches">
+        <img src="site/img/s/pre_27.webp" loading="lazy" alt="">
+        <span>Monochrome</span><span>Colour</span>
+      </div>
+      <div class="flex"><button id="mono" class="btn btn-line">Mono</button><input id="compare" aria-label="Monochrome percentage" type="range" value="50"><button id="colour" class="btn btn-line">Colour</button></div>
+    </div>
+    <div>
+      <h3>Booking timeline</h3>
+      <ol class="steps">
+        <li><h4>Plan the session</h4><p>Choose a date, a theme and a package.</p></li>
+        <li><h4>Reserve the date</h4><p>A 50% advance secures the slot.</p></li>
+        <li><h4>Come to the studio</h4><p>Arrive 15 minutes early. Pay the balance after the shoot.</p></li>
+        <li><h4>Download your photographs</h4><p>Save a backup within 30 days of delivery.</p></li>
+      </ol>
+      <h3>Frequently asked questions</h3>
+      <details><summary>Can you help us choose outfits?</summary><p>Yes. We’ll discuss the setting, colours and props with you before the session.</p></details>
+      <details><summary>How long are the files available?</summary><p>Download your files within 30 days of delivery. The studio permanently deletes them after that period.</p></details>
+    </div>
+  </div>
+</section>
+<section class="wrap chapter" id="spacing">
+  <div class="heading"><h2>Spacing</h2><p>Each burgundy line shows the exact length in CSS pixels at normal zoom.</p></div>
+  <div class="two">
+    <div id="scale"></div>
+    <div class="anatomy">
+      <h3>Padding and gaps</h3>
+      <figure><div><i>12 px corners</i><i>12 px corners</i></div></figure>
+      <p class="note">The dotted edge encloses 24 px of padding. The blue strip is an 18 px gap. Each item has 32 px above and below its label.</p>
+      <div class="group">
+        <h3>Page margins</h3><p>The outer margin follows 3% of the viewport width, with a minimum of 16 px and a maximum of 44 px.</p>
+        <p class="note" id="measure"></p>
+        <details><summary>Header and content</summary><p>Home has 16 px vertical header padding and 16–32 px between links. Through 1100 px the Menu button appears beside Book a shoot and padding drops to 12 px. Leave 104 px above the wall heading on desktop, 84 px on mobile and 26 px between controls and images.</p></details>
+        <details><summary>Portraits and chapters</summary><p>The studio pair uses 7:4 columns and a gap of 5vw bounded to 20–90 px. On mobile use a 56 px vertical gap. New chapters use 9vw bounded to 64–144 px.</p></details>
+        <details><summary>Grid breakpoints</summary><p>Inner pages use 4 columns through 820 px, 8 through 1100 px and 12 above that. The wall uses its own available width. It gains a column at 560, 900 and 1240 px, moving from two to five.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="motion">
+  <div class="wrap">
+    <div class="heading"><h2>Motion</h2><label class="flex"><input type="checkbox" id="reduce">Reduce motion in guide</label></div>
+    <p class="note" style="margin-bottom:24px">See the <a href="site/index.html#studio-tour" target="_blank" rel="noopener">Studio media reveal</a> and <a href="site/index.html#process" target="_blank" rel="noopener">seven illustrated booking steps</a> on Home. Scroll or use the desktop arrows to change scenes. Smaller windows and reduced motion show each illustration with its step.</p>
+    <div class="two">
+      <div class="motion-photo"><img src="site/img/s/maternity_53.webp" alt="A maternity portrait in a pale pink gown" loading="lazy"></div>
+      <div>
+        <h3 id="motion-name">Studio reveal</h3>
+        <p id="motion-note" class="note"></p>
+        <div id="motion-controls" role="group" aria-label="Choose an animation"></div>
+        <button id="replay" class="btn btn-pale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Replay motion</button>
+        <p id="motion-status" role="status" class="note" style="margin-top:14px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap chapter" id="preview">
+  <div class="heading"><h2>Live preview</h2><p>Change the frame width to test navigation, spacing and image crops. Scroll inside the frame to explore.</p></div>
+  <div class="split">
+    <label class="flex">Page <select id="page"><option value="sessions">Sessions · proposed</option><option value="home">Home · existing</option></select></label>
+    <div id="preview-controls" role="group" aria-label="Viewport presets"></div>
+  </div>
+  <div class="flex" style="margin-top:16px">
+    <label for="width">Width</label>
+    <input style="flex:1" type="range" min="320" max="1680" value="390" id="width">
+    <output for="width" id="dimensions"></output>
+    <label class="flex" id="grid-toggle"><input type="checkbox" id="show-grid" style="width:18px;height:18px;accent-color:var(--red)">Grid</label>
+  </div>
+  <dl class="metrics">
+    <div><dt>Side margin</dt><dd id="margin-size"></dd></div>
+    <div><dt id="columns-label">Page grid</dt><dd id="columns"></dd></div>
+    <div><dt>Gap</dt><dd id="gap"></dd></div>
+    <div><dt>Navigation</dt><dd id="nav-mode"></dd></div>
+    <div><dt>Preview scale</dt><dd id="zoom"></dd></div>
+  </dl>
+  <p class="note" id="frame-note">The Sessions mockup previews the proposed navbar and mobile menu. Its links demonstrate the layout locally.</p>
+  <div class="viewport"><div id="screen">
+    <iframe id="sample" title="Responsive website sample" loading="lazy"></iframe>
+    <div id="gridlines" aria-hidden="true" hidden></div>
+  </div></div>
+</section>
+</main>
+<footer id="page-end" class="reverse">
+  <div class="wrap split"><p class="display">Shashiclicks</p><div class="flex"><a class="btn btn-pale" href="design.md">Design notes</a><a href="#start" class="btn btn-line">Back to top</a></div></div>
+</footer>
+<div id="notice" role="status"></div>
+<dialog class="pinbox" aria-labelledby="photo-title">
+  <div class="pinbox-card">
+    <div class="pinbox-img"><img alt=""></div>
+    <div class="pinbox-side">
+      <div class="pinbox-top">
+        <button class="ic" id="prev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M14.5 5 7 12l7.5 7"/></svg></button>
+        <button class="ic" id="next" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7.5 7"/></svg></button>
+        <button class="ic close" aria-label="Close viewer"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      </div>
+      <h2 id="photo-title"></h2><p class="pinbox-c"></p>
+      <button class="btn btn-solid" id="ask">Ask for a shoot like this</button>
+      <h3>More photographs</h3><div class="more"></div>
+    </div>
+  </div>
+</dialog>
+<dialog id="pricing" aria-labelledby="pricing-heading" style="margin:auto;padding:24px;width:min(480px,94vw);border:0;border-radius:18px;color:var(--text)">
+  <div class="split"><h2 id="pricing-heading" style="font-size:2.2rem">Package inquiry</h2><button aria-label="Close inquiry" class="ic close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="price-form"></div>
+</dialog>
+<template id="form-sample">
+  <form class="sample-form" novalidate autocomplete="off">
+    <p class="context">Family session</p>
+    <p class="note">Preview only. Use sample details. Nothing will be sent or saved.</p>
+    <label>Name<input required placeholder="Full name"><small class="error"></small></label>
+    <label>Mobile number<input type="tel" required placeholder="+91"><small class="error"></small></label>
+    <label>Email<input type="email" required placeholder="you@example.com"><small class="error"></small></label>
+    <button type="submit" class="btn btn-solid">Send inquiry</button>
+  </form>
+  <div class="result" role="status" hidden style="padding:20px;background:var(--sky);margin-top:12px;border-radius:6px">Preview complete. Your sample details passed validation. <button style="text-decoration:underline">Try again</button></div>
+</template>
+<template id="sessions-preview">
+  <style>
+    :root {scroll-padding-top:88px}
+    header {position:sticky;top:0;z-index:2;background:var(--pale);border-bottom:1px solid var(--line);padding:16px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    nav {display:flex;gap:clamp(14px,1.7vw,32px);align-items:center}
+    .session-menu {position:relative;display:flex;align-items:center;flex-wrap:wrap}
+    .session-menu button {display:grid;place-items:center;cursor:pointer;border:0;background:none;width:44px;height:44px}
+    .session-menu button::before {content:'';width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+    .session-menu button[aria-expanded=true]::before {transform:rotate(225deg)}
+    #categories {position:absolute;top:100%;background:white;padding:12px 18px;min-width:190px;border-radius:6px;box-shadow:0 8px 24px #17222a1f}
+    #categories a {display:block}
+    nav a {font-weight:500;text-decoration:none;padding-block:9px;text-underline-offset:5px}
+    nav a:hover,nav a[aria-current] {text-decoration:underline}
+    #menu {display:none;background:none;border:0;min-height:44px;cursor:pointer}
+    main {margin:auto;width:min(1600px,100% - var(--pad)*2);padding:48px 0}
+    .opening {display:grid;grid-template-columns:5fr 7fr;gap:18px;align-items:center}
+    h1 {font-size:clamp(2.2rem,5.5vw,5.4rem);line-height:1.04}
+    p {margin:16px 0;max-width:45ch}
+    .opening img {height:auto;aspect-ratio:3/2}
+    .links {display:flex;gap:16px;flex-wrap:wrap;font-size:1rem;font-weight:500}
+    .links a {text-underline-offset:4px;padding:8px 0}
+    section {margin-top:clamp(48px,7vw,96px)}
+    h2 {font-size:clamp(1.7rem,3.2vw,2.2rem);line-height:1.1;margin-bottom:16px}
+    details {border-top:1px solid var(--line)}
+    summary {cursor:pointer;font-weight:600;list-style:none;padding:18px 0}
+    summary::after {content:'+';float:right}
+    details[open] summary::after {content:'−'}
+    details p {margin-top:0;color:var(--soft)}
+    footer {background:var(--red);color:white;padding:48px var(--pad)}
+    @media(max-width:1100px){
+      .opening {grid-template-columns:3fr 5fr}
+      #menu {display:block;margin-left:auto}
+      nav {display:none}
+      #menu[aria-expanded=true]+nav {display:flex;position:absolute;inset:100% 0 auto;height:calc(100dvh - 68px);padding:16px var(--pad);background:var(--pale);overflow:auto;flex-direction:column;gap:6px;align-items:stretch;overscroll-behavior:contain}
+      #categories {position:static;flex-basis:100%;box-shadow:none}
+      header {padding-block:12px}
+    }
+    @media(max-width:820px){
+      main {padding-top:22px}
+      .opening {grid-template-columns:1fr;gap:18px}
+      h1 {max-width:14em}
+      .links {gap:12px}
+    }
+    @media(max-width:420px){header>.btn {display:none}}
+  </style>
+  <header>
+    <a href="#top" class="brand">Shashiclicks</a>
+    <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav id="links" aria-label="Example pages">
+      <div class="session-menu">
+        <a href="#top" aria-current="page">Sessions</a>
+        <button id="disclosure" aria-label="Session categories" aria-controls="categories" aria-expanded="false"></button>
+        <div id="categories" hidden>
+          <a href="#top">All sessions</a><a href="#family">Family</a><a href="#celebrations">Celebrations</a><a href="#professional">Professional</a>
+        </div>
+      </div>
+      <a href="#stories">Stories</a><a href="#studio">Studio</a><a href="#process">Process</a><a href="#packages">Packages</a><a href="#journal">Journal</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-line" href="#contact">Book a shoot</a>
+  </header>
+  <main id="top">
+    <div class="opening">
+      <div>
+        <h1>What would you like to remember?</h1>
+        <p>Explore sessions with Shashi and Neelam in Hyderabad.</p>
+        <div class="links"><a href="#family">Family</a><a href="#celebrations">Celebrations</a><a href="#professional">Professional</a></div>
+      </div>
+      <img src="site/img/s/family_03.webp" alt="A mother with two smiling children">
+    </div>
+    <section id="family"><h2>Family sessions</h2>
+      <details><summary>Maternity</summary><p>Plan your setting, wardrobe and family portraits with the studio.</p></details>
+      <details><summary>Newborn</summary><p>Ask about timing, what to bring and how to prepare.</p></details>
+      <details><summary>Grow With Me</summary><p>Follow the first year in a series of portraits.</p></details>
+    </section>
+    <section id="celebrations"><h2>Celebrations</h2><p>Weddings, pre-wedding sessions, birthdays and family events.</p></section>
+    <section id="professional"><h2>Professional</h2><p>Personal branding, products, interiors and architecture.</p></section>
+    <section id="stories"><h2>Stories</h2><img style="height:auto" src="site/img/s/sibling_28.webp" alt="Children reaching for bubbles"></section>
+    <section id="studio"><h2>The studio</h2><p>Meet Shashi and Neelam Patel in Madinaguda, Hyderabad.</p></section>
+    <section id="process"><h2>Our process</h2><p>Talk through your ideas, agree on a date and reserve the session with a 50% advance.</p></section>
+    <section id="packages"><h2>Packages</h2><p>Photography, films and reels.</p><a class="btn btn-solid" href="#contact">Ask about packages</a></section>
+    <section id="journal"><h2>Journal</h2><p>Preparing for your first family shoot</p></section>
+  </main>
+  <footer id="contact"><h2>Come and sit for us.</h2><p>Every day, 10:30 AM to 7 PM</p><a class="btn btn-pale" href="#top">Back to sessions</a></footer>
+  <script>
+    const menu = document.querySelector('#menu');
+    const disclosure = document.querySelector('#disclosure');
+    const categories = document.querySelector('#categories');
+    function showCategories(open) {
+      disclosure.setAttribute('aria-expanded', String(open));
+      categories.hidden = !open;
+    }
+    disclosure.onclick = () => showCategories(categories.hidden);
+    function setOpen(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      menu.textContent = open ? 'Close' : 'Menu';
+      if (!open) showCategories(false);
+    }
+    menu.onclick = () => setOpen(menu.getAttribute('aria-expanded') === 'false');
+    document.addEventListener('click',event => {
+      if (!event.target.closest('.session-menu')) showCategories(false);
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      // Fragment links in srcdoc otherwise resolve against the outer guide.
+      event.preventDefault();
+      setOpen(false);
+      const destination = document.getElementById(link.hash.slice(1));
+      destination.tabIndex = -1;
+      const inset = document.querySelector('header').offsetHeight + 16;
+      window.scrollTo(0, destination.getBoundingClientRect().top + scrollY - inset);
+      destination.focus({preventScroll:true});
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (!categories.hidden) {
+        showCategories(false);
+        disclosure.focus();
+      } else if (menu.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        menu.focus();
+      }
+    });
+    document.querySelector('header').addEventListener('focusout',event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    });
+    matchMedia('(max-width:1100px)').onchange = () => setOpen(false);
+  </script>
+</template>
+<script>
+const get = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const root = document.documentElement;
+const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const still = () => systemMotion.matches || get('#reduce').checked;
+
+function makeButton(label, action) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.onclick = action;
+  return button;
+}
+function selectButton(group, selected) {
+  group.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button === selected));
+}
+function jump(id) {
+  const target = document.getElementById(id);
+  target.scrollIntoView({block:'start'});
+  target.tabIndex = -1;
+  target.focus({preventScroll:true});
+}
+
+const menu = get('#toggle');
+menu.onclick = () => menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) menu.setAttribute('aria-expanded','false');
+});
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    menu.setAttribute('aria-expanded','false');
+    menu.focus();
+  }
+});
+const contents = all('#contents a');
+function markSection() {
+  const active = contents.findLast(link => get(link.hash).getBoundingClientRect().top <= 120);
+  for (const link of contents) {
+    if (link === active && get('#preview').getBoundingClientRect().top > 120) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll',markSection,{passive:true});
+markSection();
+
+const printSets = [
+  ['maternity_48','A red gown caught in the air','newborn_07','A mother cradling her newborn'],
+  ['pre_27','A couple at the pink arches','kids_17','A boy with a blue guitar'],
+  ['sibling_28','Siblings playing with bubbles','maternity_41','A couple in white'],
+  ['newborn_38','Twins wrapped in white','fashion_18','A musician with a veena']
+];
+let printIndex = 0;
+function changePrints() {
+  const pair = printSets[printIndex];
+  all('.prints img').forEach((image,i) => {
+    image.src = 'site/img/s/' + pair[i*2] + '.webp';
+    image.alt = pair[i*2+1];
+    image.style.aspectRatio = 'auto';
+    if (!still()) image.animate([{opacity:0,translate:'0 36px',rotate:'-6deg'},{opacity:1,translate:'0 0',rotate:'0deg'}],
+      {duration:750,delay:i*90,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'});
+  });
+}
+get('#shuffle').onclick = () => {
+  printIndex = (printIndex + 1) % printSets.length;
+  changePrints();
+};
+changePrints();
+
+const colours = [
+  ['Sky','C3D2DB','Camera field'],['Pale','F2F5F6','Page surface'],['Ink','0B1014','Iris and backdrop'],
+  ['Text','17222A','Headings and actions'],['Burgundy','8A1025','Contact and focus'],['Brass','B98636','Shutter detail'],
+  ['Soft','43545F','Supporting copy'],['White','FFFFFF','Reverse text'],['Field','DFE7EB','Search and chips'],
+  ['Field hover','CAD7DE','Hover feedback'],['Icon hover','E6ECEF','Viewer controls'],['Rose','F2CDD3','Footer copy']
+];
+const supporting = [
+  ['Line','17222A2E','Dividers'],['Header','F2F5F6F5','Navigation wash'],['Overlay','0B1014D9','Dialog backdrop'],
+  ['Caption','0B1014C9','Photo fade'],['Light','DDE7EC','Sky centre'],['Shade','A5B9C6','Sky edge'],
+  ['Gold light','E7C88F','Shutter highlight'],['Gold shade','7F5A1E','Shutter edge'],['Ring','E9EFF2','Shutter rim'],
+  ['Lens','1D2932','Lens centre'],['Iris line','FFFFFF26','Iris blades'],['Shadow','17222A40','Shutter elevation'],
+  ['Rim line','17222A26','Outer rim'],['Pressed','17222A55','Pressed shadow']
+];
+let noticeTimer;
+async function copyColour(hex) {
+  try {
+    await navigator.clipboard.writeText(hex);
+    get('#notice').textContent = 'Copied ' + hex;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => get('#notice').textContent = '',2000);
+  } catch {
+    window.prompt('Copy this colour',hex);
+  }
+}
+function renderColours(target, palette) {
+  for (const [name,value,role] of palette) {
+    const button = makeButton('',() => copyColour('#' + value));
+    button.className = 'swatch';
+    button.setAttribute('aria-label','Copy ' + name + ' #' + value);
+    button.style.setProperty('--colour','#' + value);
+    const dark = ['Ink','Text','Burgundy','Soft','Overlay','Caption','Gold shade','Lens'].includes(name);
+    button.style.setProperty('--symbol',dark ? 'white' : 'var(--ink)');
+    button.innerHTML = '<i><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></i><b>' + name + '</b><small>#' + value + ' · ' + role + '</small>';
+    get(target).append(button);
+  }
+}
+renderColours('#palette',colours);
+renderColours('#extras',supporting);
+get('#button-state').onchange = event => {
+  const state = event.target.value;
+  all('.stage-demo button').forEach(button => {
+    button.classList.toggle('demo-hover',state === 'Hover');
+    button.disabled = state === 'Disabled';
+    button.style.scale = state === 'Pressed' ? '.97' : '';
+    button.style.outline = state === 'Focus' ? '2px solid ' + (button.closest('.reverse') ? 'white' : 'var(--red)') : '';
+    button.style.outlineOffset = '3px';
+  });
+};
+all('[data-jump]').forEach(button => button.onclick = () => jump(button.dataset.jump));
+
+const photographs = [
+  ['maternity_48','Maternity','Red gown, caught mid-throw'],
+  ['newborn_38','Newborn','Twins, wrapped as one'],
+  ['sibling_28','Family','Bubbles on the bench'],
+  ['family_03','Family','Mum and her matching pair'],
+  ['pre_27','Couples','In the pink arches'],
+  ['maternity_53','Maternity','Rose ruffles on terracotta']
+];
+const viewer = get('.pinbox');
+let photosShown = photographs;
+let currentPhoto;
+let category = 'All';
+function renderTiles() {
+  const query = get('#query').value.trim().toLowerCase();
+  photosShown = photographs.filter(([,group,title]) => (category === 'All' || category === group) && (title+' '+group).toLowerCase().includes(query));
+  get('#tiles').replaceChildren();
+  get('#gallery-empty').hidden = photosShown.length > 0;
+  photosShown.forEach(photo => {
+    const button = makeButton('', () => openPhoto(photo));
+    button.className = 'tile';
+    button.innerHTML = '<img src="site/img/s/'+photo[0]+'.webp" alt=""><span class="pin-cap">'+ photo[2] +'</span>';
+    get('#tiles').append(button);
+    if (!still()) button.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:420,easing:'ease-out'});
+  });
+}
+for (const name of ['All', ...new Set(photographs.map(photo=>photo[1]))]) {
+  const button = makeButton(name,() => {
+    category = name;
+    selectButton(get('#filters'),button);
+    renderTiles();
+  });
+  button.setAttribute('aria-pressed',name === category);
+  get('#filters').append(button);
+}
+get('#query').oninput = renderTiles;
+get('#clear').onclick = () => {
+  get('#query').value = '';
+  get('#filters button').click();
+  get('#query').focus();
+};
+renderTiles();
+function openPhoto(photo) {
+  const opening = !viewer.open;
+  currentPhoto = photo;
+  const [file,group,title] = photo;
+  const image = get('.pinbox-img img');
+  image.alt = title;
+  image.src = 'site/img/s/' + file + '.webp';
+  const large = new Image();
+  large.onload = () => { if (currentPhoto === photo) image.src = large.src; };
+  large.src = 'site/img/l/' + file + '.webp';
+  get('.pinbox-img').style.setProperty('--a','1.5');
+  get('#photo-title').textContent = title;
+  get('.pinbox-c').textContent = group;
+  get('.more').replaceChildren();
+  photosShown.filter(item => item !== photo).forEach(item => {
+    const button = makeButton('', () => { openPhoto(item); get('.pinbox .close').focus(); });
+    button.innerHTML = '<img style="height:auto" src="site/img/s/'+item[0]+'.webp" alt="'+item[2]+'">';
+    get('.more').append(button);
+  });
+  get('.pinbox h3').hidden = photosShown.length < 2;
+  get('#prev').hidden = get('#next').hidden = photosShown.length < 2;
+  if (opening) viewer.showModal();
+  viewer.scrollTop = get('.pinbox-side').scrollTop = 0;
+  if (!still()) get('.pinbox-card').animate([{opacity:0,scale:opening?'.87':'1'},{opacity:1,scale:'1'}],{duration:opening?600:350,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+function stepPhoto(direction) {
+  openPhoto(photosShown[(photosShown.indexOf(currentPhoto)+direction+photosShown.length)%photosShown.length]);
+}
+get('#next').onclick = () => stepPhoto(1);
+get('#prev').onclick = () => stepPhoto(-1);
+viewer.onkeydown = event => {
+  if (event.key === 'ArrowLeft') stepPhoto(-1);
+  if (event.key === 'ArrowRight') stepPhoto(1);
+};
+get('#open-story').onclick = event => {
+  event.preventDefault();
+  if (!photosShown.includes(photographs[2])) {
+    get('#query').value = '';
+    get('#filters button').click();
+  }
+  openPhoto(photographs[2]);
+};
+all('dialog').forEach(dialog => {
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.onclick = event => { if (event.target === viewer) viewer.close(); };
+});
+
+function setupForm(container, prefix) {
+  container.replaceChildren(get('#form-sample').content.cloneNode(true));
+  const form = container.querySelector('form');
+  const result = container.querySelector('.result');
+  const fields = [...form.querySelectorAll('input')];
+  const submit = form.querySelector('button');
+  fields.forEach((field,index) => {
+    field.nextElementSibling.id = prefix + index;
+    field.setAttribute('aria-describedby',prefix + index);
+    field.oninput = () => {
+      field.removeAttribute('aria-invalid');
+      field.nextElementSibling.textContent = '';
+    };
+  });
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const errors = [
+      fields[0].value.trim() ? '' : 'Enter your name.',
+      /^\+?[0-9 ()-]+$/.test(fields[1].value) && /^\d{7,15}$/.test(fields[1].value.replace(/\D/g,'')) ? '' : 'Enter a number with 7 to 15 digits.',
+      fields[2].validity.valid ? '' : 'Enter a valid email address.'
+    ];
+    fields.forEach((field,index) => {
+      field.setAttribute('aria-invalid',Boolean(errors[index]));
+      field.nextElementSibling.textContent = errors[index];
+    });
+    const invalid = errors.findIndex(Boolean);
+    if (invalid !== -1) { fields[invalid].focus(); return; }
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+    setTimeout(() => {
+      form.reset();
+      form.hidden = true;
+      result.hidden = false;
+      submit.disabled = false;
+      submit.textContent = 'Send inquiry';
+      if (result.isConnected) result.querySelector('button').focus();
+    },700);
+  };
+  result.querySelector('button').onclick = () => {
+    result.hidden = true;
+    form.hidden = false;
+    fields[0].focus();
+  };
+}
+setupForm(get('#form-panel'),'inline-error');
+function showInquiry(subject) {
+  setupForm(get('#price-form'),'modal-error');
+  get('#price-form .context').textContent = subject;
+  get('#pricing').showModal();
+}
+get('#ask').onclick = () => {
+  viewer.close();
+  showInquiry(currentPhoto[2]);
+};
+get('#package-button').onclick = () => showInquiry('Photography and film');
+const compare = get('#compare');
+compare.oninput = () => get('.comparison').style.setProperty('--pos',compare.value+'%');
+get('#mono').onclick = () => { compare.value = 100; compare.oninput(); };
+get('#colour').onclick = () => { compare.value = 0; compare.oninput(); };
+const lengths = [
+  [4,'Profile title to caption'],[8,'Between filters'],[12,'Compact header padding'],
+  [16,'Minimum page margin'],[18,'Gallery gap'],[24,'Button side padding'],
+  [32,'Navigation links'],[44,'Minimum tap target'],[48,'Input height'],
+  [56,'Stacked portraits'],[84,'Mobile wall inset'],[104,'Desktop wall inset'],[144,'Maximum chapter gap']
+];
+for (const [length,description] of lengths) {
+  const row = document.createElement('div');
+  row.className = 'ruler';
+  row.style.setProperty('--length',length+'px');
+  row.innerHTML = '<small>'+length+' px</small><i></i><small>'+description+'</small>';
+  get('#scale').append(row);
+}
+function updateMeasurements() {
+  const margin = parseFloat(getComputedStyle(get('#colours')).marginLeft);
+  get('#measure').textContent = 'Guide width ' + innerWidth + ' px · measured side margin ' + +margin.toFixed(2) + ' px · guide content capped at 1520 px';
+}
+updateMeasurements();
+addEventListener('resize',updateMeasurements);
+
+const demos = [
+  ['Studio reveal',1000,'A circular mask opens over the portrait. Home ties this reveal to scrolling. This sample plays it in one second.',[{clipPath:'circle(8% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}]],
+  ['Card hover',900,'The image enlarges to 104.5% within the frame. Move over the gallery above to see the caption fade in.',[{scale:'1'},{scale:'1.045'}]],
+  ['Page image',550,'A short entrance for inner pages. The image travels 20 px while the surrounding text stays still.',[{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}]],
+  ['Viewer opening',600,'An image expands into view with a fast start and a soft stop.',[{opacity:0,scale:'.75'},{opacity:1,scale:'1'}]],
+  ['Photo change',500,'The current photograph fades out in 150 ms and the next appears over 350 ms.',[{opacity:1},{opacity:0,offset:.3},{opacity:1}]]
+];
+let demo = 0;
+let swapTimer;
+const motionImage = get('.motion-photo img');
+function playMotion() {
+  clearTimeout(swapTimer);
+  motionImage.getAnimations().forEach(animation => animation.cancel());
+  const [name,duration,note,frames] = demos[demo];
+  get('#motion-name').textContent = name;
+  get('#motion-note').textContent = note;
+  motionImage.src = 'site/img/s/maternity_53.webp';
+  motionImage.alt = 'A maternity portrait in a pale pink gown';
+  if (demo === 4) {
+    const swap = () => {
+      motionImage.src = 'site/img/s/maternity_48.webp';
+      motionImage.alt = 'A maternity portrait in a red gown';
+    };
+    if (still()) swap();
+    else swapTimer = setTimeout(swap,150);
+  }
+  if (!still()) motionImage.animate(frames,{duration,easing:demo === 4 ? 'linear':'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+}
+demos.forEach(([name,duration],index) => {
+  const button = makeButton(name,() => {
+    demo = index;
+    selectButton(get('#motion-controls'),button);
+    playMotion();
+  });
+  button.setAttribute('aria-pressed',index === demo);
+  const timing = document.createElement('small');
+  timing.textContent = duration+' ms';
+  button.append(timing);
+  get('#motion-controls').append(button);
+});
+function updateMotion() {
+  root.toggleAttribute('data-still',still());
+  get('#reduce').disabled = systemMotion.matches;
+  get('#reduce').checked = still();
+  get('#replay').disabled = still();
+  get('#motion-status').textContent = systemMotion.matches ? 'Reduced motion follows your device setting.' : still() ? 'Showing the final frame.' : '';
+  if (still()) document.getAnimations().forEach(animation => animation.cancel());
+  playMotion();
+}
+get('#reduce').onchange = updateMotion;
+systemMotion.onchange = () => { get('#reduce').checked = systemMotion.matches; updateMotion(); };
+get('#replay').onclick = playMotion;
+updateMotion();
+
+const sample = get('#sample');
+const widthControl = get('#width');
+const presetWidths = [320,390,768,1024,1440];
+const viewport = get('.viewport');
+const grid = get('#gridlines');
+const homeSelected = () => get('#page').value === 'home';
+function resizePreview() {
+  const width = Number(widthControl.value);
+  const height = width <= 420 ? (width === 320 ? 640 : 844) : width <= 820 ? 960 : 900;
+  const home = homeSelected();
+  const margin = Math.min(44,Math.max(16,width*.03));
+  const inner = Math.min(width-margin*2,home ? Infinity : 1600);
+  const galleryWidth = Math.round(inner);
+  const wallCols = galleryWidth < 560 ? 2 : galleryWidth < 900 ? 3 : galleryWidth < 1240 ? 4 : 5;
+  const pageCols = width <= 820 ? 4 : width <= 1100 ? 8 : 12;
+  const gap = width <= 820 ? 10 : 18;
+  const available = viewport.clientWidth-2*parseFloat(getComputedStyle(viewport).paddingLeft);
+  const scale = Math.min(1,available/width);
+  sample.width = width;
+  sample.height = height;
+  sample.style.transform = 'scale('+scale+')';
+  get('#screen').style.width = width*scale+'px';
+  get('#screen').style.height = height*scale+'px';
+  get('#dimensions').textContent = width+' × '+height;
+  get('#margin-size').textContent = +((width-inner)/2).toFixed(2)+' px';
+  get('#columns-label').textContent = home ? 'Wall grid' : 'Page grid';
+  get('#columns').textContent = (home ? wallCols : pageCols)+' columns';
+  get('#gap').textContent = gap+' px';
+  get('#nav-mode').textContent = width <= 1100 ? 'Menu' : 'Full';
+  get('#zoom').textContent = Math.round(scale*100)+'%';
+  get('#grid-toggle').hidden = home;
+  grid.hidden = home || !get('#show-grid').checked;
+  grid.style.paddingInline = (width-inner)/2*scale+'px';
+  grid.style.gap = gap*scale+'px';
+  grid.style.gridTemplateColumns = 'repeat('+pageCols+',1fr)';
+  grid.innerHTML = '<i></i>'.repeat(pageCols);
+  all('#preview-controls button').forEach(button => button.setAttribute('aria-pressed',Number(button.value) === width));
+}
+function loadPreview() {
+  if (homeSelected()) {
+    sample.removeAttribute('srcdoc');
+    sample.src = 'site/index.html';
+    get('#frame-note').textContent = 'Home uses the seven-item navbar. Try Menu at 1100 px or below. The camera and photo wall are live. Booking, email and social links open real destinations.';
+  } else {
+    sample.removeAttribute('src');
+    sample.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sessions example</title>' +
+      get('#fonts').outerHTML + get('#foundation').outerHTML + '</head><body>' + get('#sessions-preview').innerHTML + '</body></html>';
+    get('#frame-note').textContent = 'Proposed Sessions navigation. Links move between short examples in this frame. Change width to see the compact menu through 1100 px.';
+  }
+  resizePreview();
+}
+presetWidths.forEach(width => {
+  const button = makeButton(width+' px',() => {
+    widthControl.value = width;
+    resizePreview();
+  });
+  button.value = width;
+  get('#preview-controls').append(button);
+});
+get('#page').onchange = loadPreview;
+get('#show-grid').onchange = resizePreview;
+widthControl.oninput = resizePreview;
+new ResizeObserver(resizePreview).observe(viewport);
+loadPreview();
+</script>
+</body>
+</html>

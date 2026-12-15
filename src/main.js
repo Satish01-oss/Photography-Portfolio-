@@ -3,6 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { createCamera } from './camera.js';
+import { setupProcess } from './process.js';
+import { setupNavigation } from './navigation.js';
 import { PHOTOS } from './photos.js';
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -155,11 +157,70 @@ function paint() {
   }
 }
 
-const nav = $('.nav'), contact = $('.contact'); let lastY = 0;
+const nav = $('.nav'), contact = $('.contact'), processSection = $('#process'); let lastY = 0;
+setupNavigation(nav);
+const studioFilmTrigger = $('.studio-film-trigger');
+const studioFilmPlayer = $('.studio-film-player');
+const studioFilmClose = $('.studio-film-close');
+
+studioFilmTrigger.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+
+  const frame = document.createElement('iframe');
+  frame.title = 'Behind the scenes with Shashiclicks';
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.src = studioFilmTrigger.dataset.embed;
+  studioFilmPlayer.replaceChildren(frame);
+  studioFilmPlayer.hidden = false;
+  studioFilmClose.hidden = false;
+  studioFilmTrigger.hidden = true;
+  studioFilmClose.focus({ preventScroll: true });
+});
+
+studioFilmClose.addEventListener('click', () => {
+  studioFilmPlayer.replaceChildren();
+  studioFilmPlayer.hidden = true;
+  studioFilmClose.hidden = true;
+  studioFilmTrigger.hidden = false;
+  studioFilmTrigger.focus({ preventScroll: true });
+});
+
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  const studioMedia = $('.studio-tour-media');
+  gsap.from(studioMedia.children, {
+    y: 36,
+    opacity: .7,
+    clipPath: 'inset(0 0 15% 0)',
+    duration: .85,
+    stagger: .13,
+    ease: 'power3.out',
+    clearProps: 'transform,opacity,clipPath',
+    scrollTrigger: { trigger: studioMedia, start: 'top 88%', once: true },
+  });
+
+  gsap.from($('.contact-cols').children, {
+    y: 18, opacity: .5, stagger: .08, duration: .7, ease: 'power3.out',
+    clearProps: 'transform,opacity',
+    scrollTrigger: { trigger: contact, start: 'top 94%', once: true },
+  });
+  gsap.from('.contact-name', {
+    yPercent: 32, opacity: .35, duration: 1, ease: 'expo.out',
+    clearProps: 'transform,opacity',
+    scrollTrigger: { trigger: '.contact-name', start: 'top 98%', once: true },
+  });
+});
+
+const revealProcess = setupProcess(lenis);
+
 function navState() {
   const y = scrollY; if (y === lastY && y) return;
-  const past = y > (still ? innerHeight : stageEnd) - 20, red = contact.getBoundingClientRect().top < 60;
-  nav.classList.toggle('dark', (!still && P > .47 && P < .74) || red); nav.classList.toggle('solid', past && !red);
+  const process = processSection.getBoundingClientRect();
+  const overDark = (process.top <= 40 && process.bottom > 40) || contact.getBoundingClientRect().top <= 40;
+  nav.classList.toggle('dark', (!still && P > .47 && P < .74) || overDark);
+  nav.classList.toggle('scrolled', y > 12);
   nav.classList.toggle('hide', y > innerHeight * .5 && y > lastY && !nav.contains(document.activeElement)); lastY = y;
 }
 
@@ -196,7 +257,6 @@ if (!still) document.fonts.ready.then(() => {
   });
   const q = SplitText.create('blockquote p', { type: 'lines', mask: 'lines' });
   gsap.from(q.lines, { yPercent: 115, duration: 1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: 'blockquote', start: 'top 80%' } });
-  gsap.fromTo(contact, { clipPath: 'circle(6% at 50% 40%)' }, { clipPath: 'circle(120% at 50% 40%)', ease: 'power1.in', scrollTrigger: { trigger: contact, start: 'top 85%', end: 'top 5%', scrub: true } });
   measure();
 });
 
@@ -225,6 +285,7 @@ else {
     .to(I, { r: R * .16, a: .6, duration: .6, ease: 'power2.out', onUpdate: iris })
     .to(I, { r: R * .07, a: .35, duration: .25, ease: 'power2.in', onUpdate: iris })
     .to(I, { r: R, a: 1.9, duration: 1.05, ease: 'expo.inOut', onUpdate: iris, onComplete: () => $('.iris').remove() })
+    .call(revealProcess)
     .from('.ln i', { yPercent: 125, duration: 1.1, stagger: .09, ease: 'expo.out' }, '-=.45')
     .from('.fade-in > *', { y: 24, opacity: 0, duration: .8, stagger: .1, ease: 'power2.out' }, '<.3');
   // Photos rise from behind the camera until the arc is full, then a few more at a slower pace

@@ -3,7 +3,7 @@
 Landing page for Shashiclicks, photographers in Hyderabad.
 
 - `site/` is the finished website
-- `src/` is the animation code; `npm run build` bundles it into `site/js/main.js`
+- `src/` holds the Home and Services scripts. `npm run build` copies the Home contact footer into each top-level page directory with an `index.html`, then bundles both scripts into `site/js/`. Keep a `<footer class="contact" id="contact"></footer>` slot and a `#top` target on new pages.
 
 Run locally: `npm ci`, `npm run build`, then `npx serve site`.
 
