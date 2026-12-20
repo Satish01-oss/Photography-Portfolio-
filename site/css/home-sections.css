@@ -500,3 +500,24 @@
   .contact-explore { gap: 0 8px; font-size: .8125rem; }
   .contact-invite span { display: none; }
 }
+
+.contact-policies { display:flex; align-items:center; gap:0 clamp(16px,2.4vw,40px); flex-wrap:wrap; font-size:.925rem; }
+.contact-policies a { display:inline-flex; align-items:center; min-height:44px; }
+.contact .contact-policies a:hover { text-decoration:underline; text-underline-offset:4px; }
+@media (max-width:540px) {
+  .contact-policies { display:grid; grid-template-columns:auto auto; font-size:.875rem; gap:0 8px; }
+}
+
+@media (max-width: 540px) {
+  .contact-invite h2 { text-wrap: balance; }
+  .contact-details > a { display:flex; align-items:center; min-height:44px; }
+  .contact-details > a[href^="mailto"] { display:block; padding-block:12px; overflow-wrap:anywhere; }
+  .contact-studio p { text-wrap: balance; }
+  .contact-explore { border-block:1px solid #ffffff38; }
+}
+@media (max-width: 445px) {
+  /* Three short links above the two longer ones. */
+  .contact-explore { display:grid; grid-template-columns:repeat(6,1fr); gap:0; }
+  .contact-explore a { grid-column:span 2; justify-content:center; }
+  .contact-explore a:nth-last-child(-n+2) { grid-column:span 3; }
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Before & After Photo Slider</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #111111;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+    p {
+      color: #aaaaaa;
+      margin-top: 0;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    /* --- BEFORE / AFTER SLIDER CSS --- */
+    .ba-container {
+      position: relative;
+      width: 100%;
+      max-width: 750px; /* Website layout ke hisab se width adjust karein */
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      user-select: none;
+    }
+
+    .ba-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* RAW / Unedited Image (Demo ke liye filter lagaya hai, aap real RAW photo daalein) */
+    .ba-before-img {
+      filter: grayscale(60%) contrast(85%) brightness(90%);
+    }
+
+    /* Clipped wrapper for Before Image */
+    .ba-before-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%; /* Default 50% split */
+      height: 100%;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    /* Labels (RAW vs EDITED) */
+    .ba-label {
+      position: absolute;
+      top: 16px;
+      padding: 6px 14px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .ba-label-before { left: 16px; }
+    .ba-label-after { right: 16px; }
+
+    /* Center Draggable Divider Line & Handle */
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 3px;
+      height: 100%;
+      background-color: #ffffff;
+      z-index: 4;
+      transform: translateX(-50%);
+      pointer-events: none;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+
+    .ba-handle-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      background-color: #ffffff;
+      color: #111111;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Invisible Range Input for Smooth Mouse & Touch Dragging */
+    .ba-slider-input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>OUR COLOR GRADING & RETOUCHING</h2>
+  <p>Drag the slider left or right to compare RAW vs. Final Edited photo</p>
+
+  <div class="ba-container" id="baContainer">
+    <!-- AFTER (Final Edited Photo - Bottom Layer) -->
+    <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1200" alt="Edited Photo" class="ba-image">
+    <span class="ba-label ba-label-after">FINAL EDITED</span>
+
+    <!-- BEFORE (RAW Photo - Top Clipped Layer) -->
+    <div class="ba-before-wrapper" id="baBeforeWrapper">
+      <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1200" alt="RAW Photo" class="ba-image ba-before-img" id="baBeforeImg">
+    </div>
+    <span class="ba-label ba-label-before">RAW</span>
+
+    <!-- Visual Divider Line & Arrows -->
+    <div class="ba-handle" id="baHandle">
+      <div class="ba-handle-circle">&#8596;</div>
+    </div>
+
+    <!-- Interactive Slider Control -->
+    <input type="range" min="0" max="100" value="50" class="ba-slider-input" id="baSlider" aria-label="Before and after image comparison slider">
+  </div>
+
+  <script>
+    const slider = document.getElementById("baSlider");
+    const beforeWrapper = document.getElementById("baBeforeWrapper");
+    const beforeImg = document.getElementById("baBeforeImg");
+    const handle = document.getElementById("baHandle");
+    const container = document.getElementById("baContainer");
+
+    // Keep inner RAW image width matched to full container width so it doesn't squish
+    function syncImageWidth() {
+      beforeImg.style.width = container.offsetWidth + "px";
+    }
+    window.addEventListener("resize", syncImageWidth);
+    syncImageWidth();
+
+    // Update split position on drag/swipe
+    slider.addEventListener("input", (e) => {
+      const value = e.target.value + "%";
+      beforeWrapper.style.width = value;
+      handle.style.left = value;
+    });
+  </script>
+
+</body>
+</html>

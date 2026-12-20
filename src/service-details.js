@@ -1,15 +1,13 @@
 export const serviceDetails = {
   maternity: {
+    page: 'maternity/',
     options: ['Studio portraits', 'At-home portraits', 'Outdoor portraits'],
     note: 'Share your due date, favourite setting and any outfit ideas when you enquire.',
   },
   newborn: {
-    options: ['Individual newborn portraits', 'Photographs with parents and family'],
-    note: 'Share your baby’s age or expected arrival date so we can discuss an appropriate session.',
-  },
-  'first-48': {
-    options: ['Coverage during your baby’s first two days', 'Early moments together as a family'],
-    note: 'Share your expected date and location. Ask the studio about access, timing and availability.',
+    page: 'newborn/',
+    options: ['Individual newborn portraits', 'Photographs with parents and family', 'Photography during your baby’s first 48 hours'],
+    note: 'Share your baby’s age or due date and where you’d like the photos taken. We’ll discuss timing and availability for the first 48 hours.',
   },
   'kids-family': {
     options: ['Children’s and sibling portraits', 'Cake smash sessions', 'Family portraits'],

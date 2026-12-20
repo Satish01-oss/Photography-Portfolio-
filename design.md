@@ -49,19 +49,19 @@ The following table, navigation notes and page studies preserve the original des
 | 7. Journal | `/journal/` | How should we prepare or learn more? | Read a guide or register |
 | 8. Contact | `/contact/` | How can we reach the team? | Book on WhatsApp or send an inquiry |
 
-**Where the rest of the brief lives.** Studio includes About, the two profiles, facilities, gear, awards and reviews. Stories includes Before / After. Journal includes the blog and workshops. Contact holds careers and four individually linked policy sections. Admin controls and optional private proofing are separate from the public browsing experience. If seven pages are preferred, place Process above the package overview and retain links to each booking step.
+**Where the rest of the brief lives.** Studio includes About, the two profiles, facilities, gear, awards and reviews. Stories includes Before / After. Journal includes the blog and workshops. Careers has a dedicated page. Contact holds four individually linked policy sections. Admin controls and optional private proofing are separate from the public browsing experience. If seven pages are preferred, place Process above the package overview and retain links to each booking step.
 
 ### Navigation and entry points
 
-- **Home today.** The transparent header overlays the page, with a blurred backdrop after scrolling. Shashiclicks sits at left, followed by Home, Services, Awards, Gear, Blog, Careers and Contact. The outlined Book a shoot button opens WhatsApp. Home and the wordmark return to the top. Contact reaches the footer. Mark the current page with a persistent underline and `aria-current="page"`.
-- **Services navigation.** Services links directly to the top of the catalogue page on desktop and inside Menu. Awards, Gear, Blog and Careers use temporary disclosures with related content or contact options.
+- **Home today.** The transparent header overlays the page, with a blurred backdrop after scrolling. Shashiclicks sits at left, followed by Home, Services, Awards, Gear, Blog, Careers and Contact. The outlined Book a shoot button opens WhatsApp. Home and the wordmark return to the top. Home’s Contact link reaches the footer, with a Contact us link to the full page. Inner headers link directly to Contact. Mark the current page with a persistent underline and `aria-current="page"`.
+- **Services navigation.** Services links directly to the top of the catalogue page on desktop and inside Menu. Awards opens the recognition page. Gear opens the equipment page. Blog opens The Journal. Careers opens directly on inner pages. The Home Careers menu offers the application and studio email.
 - **Compact layout.** Through 1100 px, keep the wordmark, Menu and booking action visible. The pale list drops below the header. The toggle changes to Close and each topic expands inline. Escape closes the innermost disclosure and restores focus. Tapping outside, following a link or crossing the breakpoint closes the menu.
 - **Inner pages.** Reuse the same navigation order, active underline, compact layout and booking action. Link the wordmark to `/` and use the selected session in WhatsApp when known.
 - **Inner footers.** Close each page with one relevant next step and a compact burgundy footer. Include studio contact details, social links, Careers and individual Privacy, Terms, Warranty and Cookies links. Use the existing legal credit wherever the adapted camera model appears.
 
 ### Three example journeys
 
-1. A parent lands on `/sessions/#first-48`, sees how it differs from Newborn, opens the relevant package inquiry and receives the requested pricing after submitting the form.
+1. A parent opens `/services/#newborn`, sees the first 48 hours option and asks about timing and pricing on WhatsApp.
 2. A family follows `/stories/#family`, opens a complete shoot and uses WhatsApp with the story title already filled in. Back returns to the same filter, image and scroll position.
 3. A workshop visitor follows `/journal/#workshops`, checks the date and curriculum, registers and sees confirmation on the page. A closed workshop stays readable as an archive.
 
@@ -83,7 +83,7 @@ The wall pairs search with category filters and a masonry gallery. The studio st
 
 **[Services](site/services/index.html)** uses a full-height sky gradient and four loose prints around the centred Ibarra Real Nova title. Burgundy highlights the italic ampersand. Stagger the prints, reveal the title and use light pointer parallax for a mouse. On phones arrange prints above and below the text.
 
-**Directory.** Use portrait ID cards up to 428 px wide with a punched slot, Shashiclicks wordmark, service number, photograph and short description. Keep every card upright and align the top and bottom edges. Keep the centre card at full opacity and fade cards progressively farther from the centre. Advance the row right to left every 4.6 seconds while visible and let it follow the pointer during a drag. Provide pause, previous, next, keyboard and swipe controls. Reduced motion starts paused with instant card changes. Keep all ten summaries and WhatsApp links readable without scripts.
+**Directory.** Use portrait ID cards up to 428 px wide with a punched slot, Shashiclicks wordmark, service number, photograph and short description. Keep every card upright and align the top and bottom edges. Keep the centre card at full opacity and fade cards progressively farther from the centre. Advance the row right to left every 4.6 seconds while visible and let it follow the pointer during a drag. Provide pause, previous, next, keyboard and swipe controls. Reduced motion starts paused with instant card changes. Keep all nine summaries and WhatsApp links readable without scripts.
 
 **Packages and editing.** Four coloured cards use the studio’s photographs as prints, film strips, a combination of both, and a phone preview. Keep WhatsApp pricing buttons aligned. On the comparison image, place a white handle at 50% with burgundy arrows. Drag, tap or use the keyboard to change the split. Hover leaves it in place. Keep the simulated before label and a visible focus outline. Follow with three numbered reasons to book and the shared Home footer.
 
@@ -93,11 +93,11 @@ The wall pairs search with category filters and a masonry gallery. The studio st
 
 | Group | Entries and distinctions |
 | --- | --- |
-| Family | Maternity / Pregnancy, Newborn, First 48, Kids including siblings, cake smash and family, and Grow With Me. Give Newborn and First 48 separate links and descriptions. |
+| Family | Maternity / Pregnancy, Newborn (including the first 48 hours), Kids including siblings, cake smash and family, and Grow With Me. |
 | Celebrations | Wedding and Pre-Wedding, plus Events covering cradle ceremonies, baby showers, God Bharai, Seemantham, Dhoti and Saari functions, first birthdays and corporate events. Show the difference between a birthday portrait and event coverage. |
 | Professional | Personal Branding for headshots, matrimony, fashion and modelling. E-Commerce & Product for jewellery, food, handbags and marketplaces. Interior & Architecture for hotels, commercial spaces, homes and villas. |
 
-**Session detail.** Clicking a card or its View details button opens a dialog with a portfolio photo, session options, enquiry guidance and a service-specific WhatsApp link. Use side-by-side columns on desktop and a scrollable stack on phones. The Close button and Escape return focus to the selected card. Existing links such as `/services/#maternity` select the corresponding card. Confirm exact inclusions and the missing First 48 brief before publishing.
+**Session detail.** Clicking a card or its View details button opens a dialog with a portfolio photo, session options, enquiry guidance and a service-specific WhatsApp link. Use side-by-side columns on desktop and a scrollable stack on phones. The Close button and Escape return focus to the selected card. Existing links such as `/services/#maternity` select the corresponding card. The earlier `/services/#first-48` link selects Newborn.
 
 ### 3. Stories · One shoot at a time
 
@@ -153,11 +153,13 @@ The wall pairs search with category filters and a masonry gallery. The studio st
 
 ### 8. Contact · Reach the team
 
-**Opening.** Set the left five columns on burgundy with a white headline, WhatsApp action, phone, email and hours. Put the inquiry form on a pale seven-column surface. Stack the direct contact options above the form on mobile. Keep the general inquiry short with name, preferred contact details, session and message. A selected session carries through from the previous page.
+**Opening.** Pair the sky surface and Ibarra Real Nova headline with a burgundy paper envelope, gold aperture seal and two studio photographs. At 560 px high and above, ScrollTrigger moves the pocket down as a print lifts and rotates into the cream enquiry form. A burgundy wash fills the background. Keep the sequence reversible. On mobile, stack the envelope below the title and place contact options above the form. Short screens and reduced motion keep the sections in normal flow.
+
+**Enquiry.** Collect name, mobile number, email, session and message. Show errors at the fields, allow editing, and let the visitor choose WhatsApp or email after review. The app handles the final send. The session query accepts Services card IDs.
 
 **Visit.** Use the existing published address and contact details from [Home](site/index.html). Provide a readable address, copy action and “Get directions” before the optional embedded map. Keep a plain map link available if the embed fails.
 
-**Careers and policies.** Place these after the main inquiry and directions. Open roles show “Post Your Portfolio” for photography, cinematography, photo editing and video editing. Closed roles display the [approved vacancy message](project.md#sitemap-and-page-requirements) and resume upload. Label accepted file types, limits and upload status. Link `/contact/#privacy`, `#terms`, `#warranty` and `#cookies` to independently expandable, printable sections. A direct link opens the requested text and focuses its heading.
+**Policies.** Place these after the main inquiry and directions. Link `/contact/#privacy`, `#terms`, `#warranty` and `#cookies` to independently expandable, printable sections. A direct link opens the requested text and focuses its heading. Pair each summary with the full published document on demand, a direct source link and a printable standalone summary generated by [policy sync](src/sync-legal.mjs).
 
 ## Colour
 
@@ -370,7 +372,7 @@ The camera is the longest sequence in the site. An inner page should let a visit
 ### Before implementation
 
 - Confirm the seven public routes, the implementation scope for Home and the legal presentation choice. Map legacy links to the relevant page or section. Keep stable IDs when display titles change.
-- Collect same-session story sets, paired editing originals, studio photographs, walkthroughs, workshop dates, confirmed package details, First 48 copy, review permissions and final policy text. The [project plan](project.md) tracks business inputs and integrations.
+- Collect same-session story sets, paired editing originals, studio photographs, walkthroughs, workshop dates, confirmed package details, review permissions and final policy text. The [project plan](project.md) tracks business inputs and integrations.
 - Give each public page a unique title, useful description, one H1, logical heading levels and a share image. Ensure a shared link restores the intended section. Provide a plain route back to the parent list.
 - Scope new CSS and scripts to the inner layouts. The current stylesheet contains global heading rules and the landing script assumes camera and gallery elements exist. Reuse the measured values and behaviours without mounting the Home sequence on unrelated pages.
 
@@ -384,3 +386,57 @@ The camera is the longest sequence in the site. An inner page should let a visit
 - [ ] Test mobile loading with a slow connection. Watch for images moving content, blocked booking controls, heavy video embeds and scripts that interfere with scrolling.
 
 **Reference check.** The existing local Home was inspected at 1440 × 900 with motion and 390 × 844 with reduced motion. Both loaded the two fonts and 71 gallery items. Searching “twins” and selecting the result opened “Twins, wrapped as one” and Escape closed the viewer. The wireframe uses a shortened gallery and a captured frame of the camera for layout review.
+
+
+### Awards and Recognition page
+
+The [Awards page](site/awards/index.html) opens with three portraits blended into one wide composition. The crimson maternity photograph sits between monochrome newborn and bridal portraits. Centre the light Ibarra Real Nova title, Hanken Grotesk recognition line and View awards button over the dark lower gradient. On tall screens, adjust the individual crops so all three subjects remain visible above the title.
+
+ScrollTrigger lifts the image to reveal the sky background and the ThreeBestRated certificate. View awards jumps to the same chapter. The certificate opens in a native dialog. Portrait reveals introduce each photographer’s honour. The three client quotes advance manually. Reduced motion and short screens keep both chapters in normal reading order.
+
+The [Awwwards GSAP gallery](https://www.awwwards.com/websites/gsap/) and [photography collection](https://www.awwwards.com/websites/photography/) informed the typography and pacing. MotionSites’ [Kessler](https://motionsites.ai/design/vision-reveal) informed the portrait reveals. Brand Motion’s [Archive of Light](https://brandmotion.dev/store/archive-of-light) informed the transition into the collection.
+
+
+### Gear and equipment page
+
+The [Gear page](site/gear/index.html) carries the Awards transition into a camera close-up. Use ivory Ibarra Real Nova over the dark photograph with a light rose ampersand, Hanken Grotesk for controls and a pale button. Keep the lens visible above the title in portrait layouts. The chapter links lead to Cameras, Lenses and Lighting & studio.
+
+ScrollTrigger zooms into the glass and opens a circle onto the sky catalogue. Calculate the origin from the actual image crop. Reduced motion and screens shorter than 630 px retain document order without a sticky reveal. Keep the affiliate notice above the catalogue. Use three columns above 1100 px, two through 1100 px and one through 640 px. The plus opens a native dialog with previous and next controls scoped to the selected filter. Keep the retailer link available outside the viewer and identify bundles and model searches in the action text.
+
+[Lighting & Studio](site/gear/index.html#studio-kit) closes the page in dark burgundy. Keep the 2:1 composition intact at every width so each callout stays on its equipment. Selecting the softbox, backdrop or reflector zooms into the corresponding part of the image before revealing the equipment description and Amazon link. Place the detail alongside the subject above 820 px and directly below the image at 820 px and under. Full setup and Escape restore the view and return focus to the hotspot. With JavaScript disabled, the hotspots link to the matching cards, which stack below 721 px. Reduced motion shows the close-up and detail immediately. As the image enters, a subtle shade lifts with the visitor’s scroll. Keep the links and cards usable without motion or JavaScript. Label the scene as an illustration.
+
+### The Journal
+
+The [Journal](site/blog/index.html) opens with a full-screen portrait, a cream Ibarra headline, blush italics and a translucent burgundy gradient. The four thumbnails switch portraits for the same guide. Use a brief wipe and subtle scroll movement. Every guide link opens at the title. Topic and colour cards select the accompanying photograph. Reset both scroll containers after the dialog opens, even when switching screen sizes.
+
+Read the guide opens a native dialog. Above 760 px the selected portrait stays on the left and the article scrolls on the right. At 760 px and below the photo and text share a single vertical scroll area. Support Escape, a persistent close control, backdrop dismissal and a return to the opening link. Keep [the full article](site/blog/maternity-photoshoot-guide/index.html) available by direct URL and without JavaScript. Reduced motion shows the selected portrait and dialog immediately.
+
+The cover draws on [MotionSites’ Kessler](https://motionsites.ai/design/vision-reveal) for image reveals and [Brand Motion’s paired portraits](https://brandmotion.dev/store/ruturaj-augmented-portfolio) for switching photographs in place. The studio portfolio supplies the imagery.
+
+### Services and Awards detail pages
+
+Use the shared navigation and footer, a sky hero with a portfolio image or certificate, Ibarra Real Nova titles and a link back to the section. Stack the copy and image on smaller screens. Animate the hero image when motion is enabled and keep all text and links available in the static layout. Service pages link directly to WhatsApp with the specific session named. The Recognition page links to the original certificate image. Testimonials shows all three published quotes together.
+
+### Careers
+
+[Work with us](site/careers/index.html) opens on a sky gradient with a centred Ibarra Real Nova headline and burgundy italic emphasis. Four portfolio prints surround the existing generated photographer image. Explore roles moves to the cards. Apply now skips to the form.
+
+Animate the five prints up from a stack. At 560 px of viewport height and above, a sticky cover and GSAP ScrollTrigger share one scroll range. Move the photographer out of frame as the four remaining prints rotate and scale into the live cards. The landing positions come from the rendered grid. Keep each print’s source, crop, aspect ratio and order paired between the fan and the corresponding card. Use four columns on wide landscape screens and two at 900 px or below and on portrait screens. Show captions as the cards settle. Reverse the movement on upward scroll. Smooth desktop wheel steps with Lenis and keep touch scrolling native. Reduced motion and short screens keep both layouts in regular document flow.
+
+Selecting a role sets the form selection. In wide landscape layouts a print beside the form follows the selection. The burgundy section enters with a curved upper edge that flattens on approach. Keep upload controls and errors stable while the candidate fills in details.
+
+Use a cream form on burgundy with persistent labels, a visible upload area, file name, removal action, linked error messages and a keyboard-focusable result. Require a portfolio when hiring. Keep it optional for future openings. Preserve details after an interrupted upload.
+
+The restrained image motion draws on [Gianluca Gradogna’s Codrops case study](https://tympanus.net/codrops/2025/01/30/case-study-gianluca-gradogna-portfolio-25/). The portrait interaction takes cues from [Monodesk](https://motionsites.ai/design/interactive-portfolio) and [Kessler](https://motionsites.ai/design/vision-reveal). The [application](https://dribbble.com/search/job-application-form-ui), [role selection](https://dribbble.com/search/select-role) and [upload field](https://dribbble.com/search/file-upload-field) galleries informed the form layout.
+
+### Additional sections on the six inner pages
+
+Load [editions.css](site/css/editions.css) only on Services, Awards, Gear, Blog, Careers and Contact. Keep the hero, sticky scenes, Home and the shared footer independent. Use Ibarra Real Nova with burgundy emphasis, Hanken Grotesk labels, existing buttons and wide cream or pale blue backgrounds. Limit the image groups to 1460 px and the two-column compositions to 1340 px.
+
+Use a single portrait beside the booking questions, three adjoining expandable panels for selected work, a simulated viewfinder for Gear and swatches under the Journal prints. Pair the Journal checklist with the guide link. Group application images like a contact sheet and overlap white-bordered prints next to the social profiles. At 730 px and below, stack the editorial columns and turn the Awards interaction vertical.
+
+Use native disclosure, radio and checkbox controls. Scroll-linked entrances use CSS view timelines where supported. Keep the resting layout visible without motion and honour reduced motion. The Journal reuses the existing guide dialog and the same standalone fallback.
+
+### Phone layout checks
+
+Use the full menu row as the tap target on phones. At 445 px and below, arrange the five footer navigation links in two rows of three and two. Let the Services pricing cards shrink inside their column even when a quote label wraps. Keep the Careers role prints at equal aspect ratios and align the application prompts across each row. On short landscape screens up to 960 px wide and 500 px high, use the width for the photo and text together. Check the primary action at 568 × 320. The Home camera, existing scroll sequences and desktop layouts retain their current design.

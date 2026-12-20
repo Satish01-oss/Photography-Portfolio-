@@ -160,7 +160,6 @@
 .service-anchor, .service-card { scroll-margin-top: 115px; }
 .service-image { aspect-ratio: 1.32; overflow: hidden; border-radius: 12px; background: var(--sky); }
 .service-image img { pointer-events: none; }
-#first-48 img { object-position: 50% 44%; }
 #maternity img { object-position: 35% 50%; }
 #newborn img { object-position: 50% 40%; }
 #kids-family img { object-position: 50% 52%; }
@@ -642,4 +641,31 @@ html:has(.service-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .print, .services-page .btn { transition: none; }
   .services-page .btn:active { scale: 1; }
+}
+
+/* Prevent the intrinsic width of the quote link from widening the grid. */
+@media (max-width: 640px) {
+  .services-packages { grid-template-columns: minmax(0, 1fr); }
+  .services-package { min-width: 0; --inset: clamp(14px, 4.6vw, 20px); }
+  .services-package .btn { padding-inline: 8px; gap: 6px; white-space: normal; line-height: 1.25; }
+  .services-jumps { gap: clamp(10px, 3.5vw, 18px); }
+  .services-jumps a { display: flex; align-items: center; min-height: 44px; }
+  .service-dialog-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) {
+  .services-package .btn { font-size: .91rem; }
+  .services-jumps { font-size: .81rem; }
+}
+@media (max-height: 500px) and (max-width: 960px) and (orientation: landscape) {
+  .services-page main .services-hero { padding: 70px 0 54px; }
+  .services-jumps { gap: 22px; font-size: .87rem; }
+  .services-jumps a::after { display: none; }
+  .services-hero .print:first-child { left: 4%; top: 22%; width:min(14%,25svh); }
+  .services-hero .print:nth-child(2) { right: 3%; top: 21%; width:min(21%,34svh); }
+  .services-hero .print:nth-child(3) { left: 3%; bottom: 12%; width:min(21%,34svh); }
+  .services-hero .print:nth-child(4) { right: 5%; bottom: 9%; width:min(14%,25svh); }
+  .service-dialog-body { grid-template-columns: 37% minmax(0,1fr); }
+  .service-dialog-photo { position: sticky; top: 0; height: calc(100dvh - 2 * var(--pad)); }
+  .service-dialog-copy { padding: 24px 18px; }
+  .service-dialog-copy h2 { font-size: 1.95rem; padding-right: 42px; }
 }

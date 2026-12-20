@@ -46,6 +46,7 @@ function setupDeck() {
   const dialogOptions = dialog.querySelector('.service-dialog-options');
   const dialogNote = dialog.querySelector('.service-dialog-note');
   const dialogLink = dialog.querySelector('.service-dialog-inquiry');
+  const dialogPage = dialog.querySelector('.service-dialog-page');
   const detailsButtons = cards.map(card => card.querySelector('.service-details'));
   const inquiryLinks = cards.map(card => card.querySelector('.service-inquiry'));
   let current = 0;
@@ -101,6 +102,8 @@ function setupDeck() {
     dialogPhoto.alt = photo.alt;
     dialogNote.textContent = details.note;
     dialogLink.href = inquiryLinks[index].href;
+    dialogPage.hidden = !details.page;
+    if (details.page) dialogPage.href = details.page;
     dialogOptions.replaceChildren(...details.options.map(option => {
       const item = document.createElement('li');
       item.textContent = option;

@@ -33,12 +33,7 @@ const pages = {
 };
 const services = [
   ['Maternity', 'maternity_48', 'Pregnancy portraits in the studio, at home or outdoors.'],
-  ['Newborn', 'newborn_38', 'Newborn portraits and the family’s first photographs together.'],
-  [
-    'First 48',
-    null,
-    'A separate session for the first two days. Ask the team about access and availability.',
-  ],
+  ['Newborn', 'newborn_38', 'Newborn portraits and family moments, including photography during the first 48 hours.'],
   ['Kids & family', 'sibling_28', 'Infants, toddlers, siblings, cake smashes and family portraits.'],
   [
     'Grow With Me',

@@ -1,0 +1,110 @@
+<!-- 1. HTML: Place this div right before the closing </body> tag -->
+<div class="camera-cursor">
+  <span class="focus-bracket"></span>
+  <span class="focus-dot"></span>
+</div>
+
+<!-- 2. CSS: Add this to your main stylesheet -->
+<style>
+  /* Enable custom cursor only on Desktop/Laptop devices with a mouse */
+  @media (hover: hover) and (pointer: fine) {
+    /* Hide the default system cursor */
+    body, a, button, input, [role="button"], .clickable {
+      cursor: none !important;
+    }
+
+    .camera-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      pointer-events: none; /* Prevents the cursor from blocking clicks */
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+
+    /* Center sleek focus dot */
+    .focus-dot {
+      width: 5px;
+      height: 5px;
+      background-color: #111111; /* Change to #ffffff if the website has a dark background */
+      border-radius: 50%;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Surrounding camera focus brackets [ ] */
+    .focus-bracket {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      /* Corner brackets effect using linear gradients */
+      background:
+        linear-gradient(to right, #111111 2px, transparent 2px) 0 0,
+        linear-gradient(to right, #111111 2px, transparent 2px) 0 100%,
+        linear-gradient(to left, #111111 2px, transparent 2px) 100% 0,
+        linear-gradient(to left, #111111 2px, transparent 2px) 100% 100%,
+        linear-gradient(to bottom, #111111 2px, transparent 2px) 0 0,
+        linear-gradient(to bottom, #111111 2px, transparent 2px) 100% 0,
+        linear-gradient(to top, #111111 2px, transparent 2px) 0 100%,
+        linear-gradient(to top, #111111 2px, transparent 2px) 100% 100%;
+      background-repeat: no-repeat;
+      background-size: 7px 7px;
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-size 0.25s ease;
+    }
+
+    /* HOVER STATE: Triggers when hovering over links, buttons, or gallery images */
+    .camera-cursor.is-hovering {
+      width: 48px;
+      height: 48px;
+    }
+
+    .camera-cursor.is-hovering .focus-bracket {
+      transform: rotate(90deg); /* Rotates the focus brackets */
+      background-size: 10px 10px;
+      /* Turns focus brackets green on hover */
+      background-image:
+        linear-gradient(to right, #22c55e 2px, transparent 2px),
+        linear-gradient(to right, #22c55e 2px, transparent 2px),
+        linear-gradient(to left, #22c55e 2px, transparent 2px),
+        linear-gradient(to left, #22c55e 2px, transparent 2px),
+        linear-gradient(to bottom, #22c55e 2px, transparent 2px),
+        linear-gradient(to bottom, #22c55e 2px, transparent 2px),
+        linear-gradient(to top, #22c55e 2px, transparent 2px),
+        linear-gradient(to top, #22c55e 2px, transparent 2px);
+    }
+
+    .camera-cursor.is-hovering .focus-dot {
+      background-color: #22c55e; /* Focus-locked green dot */
+      transform: scale(1.4);
+    }
+
+    /* CLICK STATE: Camera shutter press effect on mouse click */
+    .camera-cursor.is-clicking {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  /* Hide custom cursor on mobile and touch devices */
+  @media (hover: none), (pointer: coarse) {
+    .camera-cursor {
+      display: none !important;
+    }
+  }
+</style>
+
+<!-- 3. JavaScript: Tracks mouse movement and interactive hover states -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cursor = document.querySelector(".camera-cursor");
+    if (!cursor) return;
+
+    // Move custom cursor along with the mouse pointer
+    document.addEventListener("mousemove", (e) => {
+      cursor.style.left = e.clientX + "px
