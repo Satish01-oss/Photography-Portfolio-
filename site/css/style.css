@@ -141,6 +141,15 @@ h1,h2,blockquote p,.statement,.story{font-family:var(--serif);font-weight:400;le
 .sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(120% 90% at 50% 28%,#dde7ec 0,var(--sky) 52%,#a5b9c6 100%)}
 .sticky>*{position:absolute}
 .cam{inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
+.camera-preview{bottom:0;left:48.4%;width:min(57.1vw,91.4svh);translate:-50% 0;pointer-events:none;z-index:2}
+.camera-preview img{height:auto}
+.camera-preview[hidden]{display:none}
+@media(max-aspect-ratio:23/20){
+ .camera-preview{top:calc((100svh - 75px) / 2 + 25vw);bottom:auto;left:50%;width:min(100%,60svh);translate:-50% -50%}
+}
+@media(min-aspect-ratio:23/20) and (max-height:560px){
+ .camera-preview{width:min(39vw,91.4svh)}
+}
 .hero{inset:0;z-index:3;pointer-events:none}
 .hero a,.hero button{pointer-events:auto}
 h1{font-size:min(6.7vw,12.6svh);line-height:.94}

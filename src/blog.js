@@ -10,6 +10,7 @@ const choices = [...gallery.querySelectorAll('button')];
 const portraits = [...cover.querySelectorAll('.cover-portraits img')];
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 let selected = 0;
+let portraitRequest = 0;
 
 function updateHeader() {
   header.classList.toggle('dark', cover.getBoundingClientRect().bottom > header.offsetHeight);
@@ -20,10 +21,20 @@ addEventListener('resize', updateHeader);
 updateHeader();
 
 gallery.hidden = false;
-function showPortrait(index) {
+async function showPortrait(index) {
+  const request = ++portraitRequest;
   if (index === selected) return;
-  const previous = portraits[selected];
   const next = portraits[index];
+  // Decode the chosen cover before the wipe. The previous cover stays visible
+  // while this image loads or if the request fails.
+  next.loading = 'eager';
+  try {
+    await next.decode();
+  } catch {
+    return;
+  }
+  if (request !== portraitRequest) return;
+  const previous = portraits[selected];
   selected = index;
   for (const [i, button] of choices.entries()) {
     button.setAttribute('aria-pressed', String(i === index));
@@ -43,6 +54,11 @@ function showPortrait(index) {
 }
 choices.forEach((button, index) => {
   button.addEventListener('click', () => showPortrait(index));
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && !navigator.connection?.saveData) {
+      portraits[index].loading = 'eager';
+    }
+  }, { once: true });
 });
 gallery.addEventListener('keydown', event => {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;

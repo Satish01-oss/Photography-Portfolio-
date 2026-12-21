@@ -4,5 +4,12 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "site",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/img/hyderabad-2026.jpg",
+      "destination": "/img/hyderabad-2026.webp",
+      "permanent": true
+    }
+  ]
 }

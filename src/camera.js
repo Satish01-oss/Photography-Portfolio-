@@ -112,8 +112,8 @@ export function createCamera(canvas, { onReady, frame } = {}) {
         else if (min.z > .35 && max.z < .6 && min.x > .7) move(o, .2, 0, .6);
       });
     });
-    model.visible = true; onReady?.();
-  }, undefined, e => { console.warn('Camera model did not load', e); onReady?.(); });
+    model.visible = true; onReady?.(true);
+  }, undefined, e => { console.warn('Camera model did not load', e); onReady?.(false); });
 
   /* Photos */
   const PW = 1.06, PH = 1.34, loader = new THREE.ImageLoader(), prints = [];

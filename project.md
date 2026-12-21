@@ -45,7 +45,7 @@ The public page uses the studio’s existing Amazon India tracking tag. Eight pr
 
 ### Awards references
 
-The [studio website](https://shashiclicks.com/) supplied the [2026 ThreeBestRated certificate](site/img/hyderabad-2026.jpg) and the history of local recognition. The [ThreeBestRated studio profile](https://threebestrated.in/shashiclicks-photographers-hyderabad-ts-tQyYt) identifies the individual honours and the [studio testimonials](https://shashiclicks.com/testimonials/) provide the client quotes. Confirm publication approval for the certificate and testimonials at handover.
+The [studio website](https://shashiclicks.com/) supplied the [2026 ThreeBestRated certificate](site/img/hyderabad-2026.webp) and the history of local recognition. The [ThreeBestRated studio profile](https://threebestrated.in/shashiclicks-photographers-hyderabad-ts-tQyYt) identifies the individual honours and the [studio testimonials](https://shashiclicks.com/testimonials/) provide the client quotes. Confirm publication approval for the certificate and testimonials at handover.
 
 ## Current project
 

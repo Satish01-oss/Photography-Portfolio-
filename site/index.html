@@ -9,7 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238a1025'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23c3d2db'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&family=Ibarra+Real+Nova:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="preload" href="model/canon-at1.glb?v=2" as="fetch" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="css/style.css?v=18">
 <link rel="stylesheet" href="css/home-sections.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -44,6 +45,10 @@
 <main id="top">
   <section class="stage" aria-label="Introduction">
     <div class="sticky">
+      <picture class="camera-preview" aria-hidden="true">
+        <source media="(max-aspect-ratio: 23/20)" srcset="img/camera-preview-portrait.webp">
+        <img src="img/camera-preview-wide.webp" alt="" width="760" height="464" fetchpriority="high">
+      </picture>
       <canvas class="cam" aria-hidden="true"></canvas>
       <div class="hero">
         <h1><span class="h-left"><span class="ln"><i>They</i></span> <span class="ln"><i>grow up.</i></span></span> <span class="h-right"><span class="ln"><i>Photos</i></span> <span class="ln"><i>don’t.</i></span></span></h1>
@@ -80,9 +85,9 @@
   <section class="studio" id="studio">
     <p class="statement">We don’t just take pictures. We create memories that your family will cherish for generations.</p>
     <div class="people">
-      <figure class="p-neelam"><div class="ph"><img src="img/home_08.webp" width="1400" height="933" alt="Neelam Patel in round mirrored sunglasses, leaning on a red rail"></div>
+      <figure class="p-neelam"><div class="ph"><img decoding="async" loading="lazy" fetchpriority="low" width="1400" height="933" srcset="img/home_08-840.webp 840w, img/home_08.webp 1400w" sizes="(max-width: 820px) 88vw, 52vw" src="img/home_08.webp" alt="Neelam Patel in round mirrored sunglasses, leaning on a red rail"></div>
         <figcaption><h3>Neelam Patel</h3><p>Left a career in IT for the camera, and went on to win the Telangana state photography award.</p></figcaption></figure>
-      <figure class="p-shashi"><div class="ph"><img src="img/home_11.webp" width="450" height="450" alt="Shashi Patel’s face, half lit against black"></div>
+      <figure class="p-shashi"><div class="ph"><img decoding="async" loading="lazy" fetchpriority="low" src="img/home_11.webp" width="450" height="450" alt="Shashi Patel’s face, half lit against black"></div>
         <figcaption><h3>Shashi Patel</h3><p>Studied engineering at NIT Raipur, then chose photography over a corporate desk and founded Shashiclicks.</p></figcaption></figure>
     </div>
     <blockquote><p>“With a good camera anyone can capture a good image but Shashi knows the right moment to click.”</p><footer>Jinith RS, after a baby shoot</footer></blockquote>
@@ -101,7 +106,7 @@
       <div class="studio-tour-media">
         <figure class="studio-portrait">
           <div class="studio-media-window">
-            <img src="img/l/maternity_53.webp" width="1500" height="1001" alt="Maternity portrait in a rose gown against a terracotta backdrop" loading="lazy" decoding="async">
+            <img width="1500" height="1001" srcset="img/s/maternity_53.webp 560w, img/l/maternity_53-960.webp 960w, img/l/maternity_53.webp 1500w" sizes="(max-width: 700px) 92vw, 56vw" src="img/l/maternity_53.webp" alt="Maternity portrait in a rose gown against a terracotta backdrop" loading="lazy" decoding="async">
           </div>
           <figcaption><strong>From the studio</strong><span>Maternity portrait</span></figcaption>
         </figure>
@@ -327,6 +332,6 @@
     </div>
   </div>
 </dialog>
-<script src="js/main.js?v=18" defer></script>
+<script src="js/main.js?v=19" defer></script>
 </body>
 </html>

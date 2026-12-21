@@ -16,7 +16,7 @@ description: Plan, build, review and maintain the Shashiclicks photography websi
 
 ## Current state
 
-Last reviewed **2026-12-20**. Status describes this checkout. Record a deployment separately only when actually verified.
+Last reviewed **2026-12-21**. Status describes this checkout. Record a deployment separately only when actually verified.
 
 | Area | State | Where to look and what still matters |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Last reviewed **2026-12-20**. Status describes this checkout. Record a deploymen
 | Camera and wall | Verified locally | [Interaction source](src/main.js), [camera](src/camera.js), [photo data](src/photos.js). The wall has 71 catalogue entries with small and large WebP files. |
 | Design guide | Verified locally | [Interactive guide](design.html) at the repository root. Includes working controls, responsive frames, a live Home embed and simulated form submissions. It sits outside the public output. |
 | [Wireframe](wireframe.html) | Preview | Seven pages plus a separate review toolbar, site map, device controls and admin flow. [Behaviour](wireframe/preview.js), [content](wireframe/catalogue.js) and [styles](wireframe/style.css) live outside the public output. |
+| Image delivery | Verified locally | Public raster assets and camera textures use WebP. Keep scalable icons and the animated process symbols as SVG. Use existing 560 px thumbnails beside the full-size sources, with intermediate WebP sizes for larger covers. Home displays a WebP rendering of the Canon model while the GLB loads. Below-fold photos use lazy loading and the Journal defers alternate covers until requested. |
 | Home Studio | Verified locally | [Studio](site/index.html#studio-tour) follows the founders. [Section styles](site/css/home-sections.css) and [GSAP effects](src/main.js) handle the media reveal. The film uses a Shashiclicks behind-the-scenes clip. Room photos and a dedicated tour remain open. |
 | Our Process | Verified locally | [Seven booking steps](site/index.html#process) with a green WhatsApp Discuss a date button. [Scene logic](src/process.js) animates [SVG layers](site/img/process.svg) and portfolio prints. Scroll or use the desktop buttons. Each step includes its own static illustration without JavaScript or with reduced motion. |
 | Compact footer | Verified locally | [Home footer](site/index.html#contact) uses a four-column burgundy layout, the gradient Shashiclicks name, booking, social and credit links. [Footer sync](src/sync-footer.mjs) copies it to every public subpage on build. Contact us and four policy links use depth-aware paths to Contact. |
@@ -88,6 +89,7 @@ For new requirements, record the owner's intent in the appropriate project docum
 
 - For a catalogue change, match each `f` stem in `src/photos.js` to both `site/img/s/` and `site/img/l/`. Keep `c` as category, `t` as title, `r` as height divided by width and `k` as placeholder colour. Check the rendered order, crops and descriptive text.
 - Search for the file stem in the shutter deck and scroll sequence in `src/main.js` and in `design.html` before renaming or removing media. The scroll sequence reads ratios from the catalogue. Preserve the [Canon model](site/model/canon-at1.glb) and its attribution.
+- Keep media hints specific to the page. Prioritise the initial hero, defer gallery and dialog photos, and keep the actual encoded widths in each srcset. Preserve full-size sources for the photo viewers.
 - Publish approved media only. Keep private galleries, uploaded resumes and gated downloads out of the static output. Never place credentials or real lead details in this file.
 
 ### Booking and integrations
@@ -132,9 +134,8 @@ Choose checks that match the change. Record what actually ran and where.
 
 ## Latest handoff
 
-**2026-12-20 · GitHub sync**
+**2026-12-21 · WebP delivery and loading**
 
-- **Delivered** — Collected the latest site, source, assets, checklist and project references for the `main` branch. Matched the deployed routing in [vercel.json](vercel.json).
-- **Verified** — Ran `npm run build` and the Git whitespace checks. The redevelopment PDF keeps the same contents at its new path. Local application data and environment files are ignored.
-- **Previously verified** — Tested all nine Journal reader links locally and on Vercel. The article opens at its title, keeps the chosen portrait, and resets scroll on reopen.
-- **Next** — Careers uploads still require the local server. Studio approvals and [retention wording](project.md#contact-and-document-review) remain open.
+- **Delivered** — Converted the Awards certificate to WebP and kept a redirect from its old URL. Added responsive variants for the heavier photos, deferred alternate Journal covers and gave the Home camera a matching WebP preview while its model loads. Scroll animations still request their photos before they enter the frame.
+- **Verified locally** — Rebuilt with all 170 raster assets in WebP. Validated HTML image paths and source widths and loaded all 16 public pages in Edge at 390 and 1440 px. Checked the Awards, Services, Journal and Home viewers and confirmed the Home preview hands off to the single model download. With a 390 px viewport and the same throttled test, the seven main pages used 36% fewer image bytes during initial load. The 1440 px test used 34% fewer.
+- **Next** — The published site continues to serve the static output. Careers uploads require the local server.

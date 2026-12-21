@@ -21,7 +21,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const grid = $('.grid'), chips = $('.chips'), search = $('.search input'), empty = $('.empty');
 const pins = PHOTOS.map((p, i) => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'pin'; b.style.setProperty('--k', p.k);
-  b.innerHTML = `<span class="pin-in"><img src="${small(p.f)}" alt="${p.c}: ${p.t}" ${i > 13 ? 'loading="lazy"' : ''} decoding="async"><span class="pin-cap" aria-hidden="true">${p.t}</span></span>`;
+  b.innerHTML = `<span class="pin-in"><img src="${small(p.f)}" alt="${p.c}: ${p.t}" loading="lazy" decoding="async"><span class="pin-cap" aria-hidden="true">${p.t}</span></span>`;
   b.onclick = () => openPin(i); grid.append(b);
   return { ...p, i, el: b, inner: b.firstChild, seen: false };
 });
@@ -93,17 +93,30 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 
 /* ---------- Camera ---------- */
 const stage = $('.stage'), canvas = $('.cam'), button = $('.shutter');
+const cameraPreview = $('.camera-preview');
 const stackedQ = matchMedia('(max-aspect-ratio: 23/20)'), stacked = () => stackedQ.matches; // text above and below the camera, not beside it
 const heroBox = () => { const h = $('.h-right'), b = $('.hero-shutter'); return stacked() ? { stacked: true, top: h.offsetTop + h.offsetHeight, bottom: b.offsetTop - 8 } : { stacked: false, top: 66 }; };
 let cam = null, modelReady; const ready = new Promise(r => { modelReady = r; });
-try { cam = createCamera(canvas, { onReady: () => modelReady(), frame: heroBox }); } catch (e) { console.warn('3D camera unavailable', e); modelReady(); }
+try {
+  cam = createCamera(canvas, {
+    onReady(loaded) {
+      if (loaded) requestAnimationFrame(() => { cameraPreview.hidden = true; });
+      modelReady();
+    },
+    frame: heroBox
+  });
+} catch (e) { console.warn('3D camera unavailable', e); modelReady(); }
 const S = cam ? cam.state : { iris: .55, y: 0 };
 const heroY = () => stacked() ? -.75 : -1.3; S.y = heroY();
 const heroRy = S.ry, heroRx = S.rx;
 const deck = ['newborn_07', 'maternity_37', 'kids_43', 'wedding_08', 'kids_17', 'newborn_38', 'fashion_18', 'maternity_04', 'sibling_17', 'newborn_23'];
-cam?.preload(deck.map(small));
+cam?.preload([small(deck[0])]);
 let fired = 0;
-const eject = () => { cam?.eject(small(deck[fired++ % deck.length]), still); };
+const eject = () => {
+  if (!cam) return;
+  cam.eject(small(deck[fired++ % deck.length]), still);
+  cam.preload([small(deck[fired % deck.length])]);
+};
 let firing = null;
 function fire() {
   if (still) { eject(); return; }
@@ -123,17 +136,27 @@ if (cam) {
 
 /* ---------- Scroll story ---------- */
 const passers = still ? [] : ['maternity_48', 'kids_44', 'newborn_42', 'pre_13', 'fashion_00', 'kids_47', 'newborn_23', 'maternity_53', 'sibling_07', 'wedding_08', 'kids_10', 'maternity_04', 'family_00', 'newborn_37', 'fashion_25', 'pre_27'].map((f, k) => {
-  const d = document.createElement('img'); d.className = 'passer'; d.src = small(f); d.alt = ''; d.style.aspectRatio = 1 / PHOTOS.find(x => x.f === f).r; d.style.zIndex = 50 - k; $('.passers').append(d);
-  return { d, a: k * 2.399 + .5, t0: .445 + k * .0165, tilt: ((k * 37) % 23) - 11 };
+  const d = document.createElement('img'); d.className = 'passer'; d.fetchPriority = 'low'; d.decoding = 'async'; d.alt = ''; d.style.aspectRatio = 1 / PHOTOS.find(x => x.f === f).r; d.style.zIndex = 50 - k; $('.passers').append(d);
+  return { d, src: small(f), a: k * 2.399 + .5, t0: .445 + k * .0165, tilt: ((k * 37) % 23) - 11 };
 });
 const wall = $('.wall'), wallHead = $('.wall-head');
 // stageEnd: where the wall lets go and scrolls. storyLen: the full length of the story (phones let go a little before its end)
 let P = 0, gridTop = 0, gridLeft = 0, stageEnd = 1, storyLen = 1, resting = false;
+let storyImagesRequested = false;
+let landingImagesRequested = false;
 const sticky = $('.sticky'), land = () => mob() ? .87 : 1;
 const measure = () => { gridTop = grid.offsetTop; gridLeft = grid.offsetLeft; stageEnd = Math.max(1, stage.offsetHeight - sticky.offsetHeight); storyLen = stageEnd / land(); resting = false; };
 const easeIO = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
 function paint() {
   const y = scrollY, past = y > stageEnd + innerHeight; P = clamp(0, 1, y / storyLen);
+  if (!storyImagesRequested && P > .1 && P < .9) {
+    storyImagesRequested = true;
+    for (const { d, src } of passers) d.src = src;
+  }
+  if (!landingImagesRequested && !landed && P > .22 && P < .9) {
+    landingImagesRequested = true;
+    for (const pin of pins.slice(0, SETTLE)) $('img', pin.el).loading = 'eager';
+  }
   if (past && resting) return; resting = past; // nothing here moves once you are down the wall
   passers.forEach(o => {
     const k = (P - o.t0) / .15; if (k <= 0 || k >= 1) { o.d.style.visibility = 'hidden'; return; }
@@ -231,6 +254,7 @@ if (!still) document.fonts.ready.then(() => {
     .to({}, { duration: 10 }, 0)
     .to('.h-left', { x: () => -innerWidth * (stacked() ? 1 : .6), duration: 1.3, ease: 'power2.in' }, .1).to('.h-right', { x: () => innerWidth * (stacked() ? 1 : .6), duration: 1.3, ease: 'power2.in' }, .1)
     .to('.fade-in', { y: 50, autoAlpha: 0, duration: .7, ease: 'power1.in' }, 0)
+    .to(cameraPreview, { opacity: 0, duration: 1.1, ease: 'power1.in' }, .9)
     .fromTo(S, { suck: 0 }, { suck: 1, duration: 1.3, ease: 'power1.in', immediateRender: false }, 0)
     // It opens up
     .fromTo(S, { ry: heroRy, rx: heroRx, y: heroY, x: 0, zoom: 1, explode: 0, lift: 0, look: 1, floor: 1, hero: 1 }, { ry: -1.02, rx: .34, y: () => tall() ? .6 : -.35, x: () => tall() ? 1.15 : .75, zoom: () => tall() ? 1.42 : 1.06, explode: 1, lift: 1, look: .25, floor: 0, hero: 0, duration: 2.3, immediateRender: false }, .9)
