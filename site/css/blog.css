@@ -169,6 +169,20 @@
 .guide-index a:is(:hover,:focus-visible) { color: var(--red); }
 .guide-index a:is(:hover,:focus-visible) span { color: white; background: var(--red); }
 
+.journal-posts { padding-block: clamp(44px, 7vw, 110px); }
+.journal-posts h2 { font-size: clamp(3rem, 6.5vw, 7rem); line-height: 1; margin-bottom: 32px; }
+.journal-posts h2 em { color: var(--red); }
+.journal-post-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: clamp(14px, 2.4vw, 36px); }
+.journal-post { max-width: 540px; }
+.journal-post a { display: flex; flex-direction: column; height: 100%; position: relative; overflow: clip; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; background: #fff9f4; }
+.journal-post a > img { aspect-ratio: 4 / 3; height: auto; }
+.journal-post a > div { padding: clamp(18px, 2.5vw, 34px); }
+.journal-post a > span { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; background: #fff9f4; border-radius: 50%; }
+.journal-post h3 { font: 400 clamp(1.6rem, 3vw, 2.9rem)/1.05 var(--serif); margin-block: 8px 12px; }
+.journal-post a:is(:hover, :focus-visible) h3 { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .14em; }
+.journal-post a > div > p:last-child { color: var(--soft); }
+.reader-layout:has(> .reader-copy:only-child) { grid-template-columns: minmax(0, 70ch); justify-content: center; }
+
 /* The photograph stays in view while the reader scrolls the right page. */
 html:has(.guide-modal[open]) { overflow: hidden; }
 .guide-modal {

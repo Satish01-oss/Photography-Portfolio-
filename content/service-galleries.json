@@ -1,0 +1,150 @@
+{
+  "maternity": {
+    "name": "Maternity",
+    "quote": "a maternity session",
+    "photos": [
+      {
+        "image": "maternity_48",
+        "width": 560,
+        "height": 373,
+        "caption": "Red gown, caught mid-throw",
+        "tags": [
+          "indoor"
+        ],
+        "crop": 41
+      },
+      {
+        "image": "maternity_04",
+        "width": 560,
+        "height": 840,
+        "caption": "Yellow parasol, late sun",
+        "tags": [
+          "outdoor"
+        ]
+      },
+      {
+        "image": "maternity_37",
+        "width": 560,
+        "height": 840,
+        "caption": "The crown and the kiss",
+        "tags": [
+          "indoor",
+          "couples"
+        ]
+      },
+      {
+        "image": "maternity_53",
+        "width": 560,
+        "height": 374,
+        "caption": "Rose ruffles on terracotta",
+        "tags": [
+          "indoor"
+        ]
+      },
+      {
+        "image": "maternity_16",
+        "width": 560,
+        "height": 840,
+        "caption": "Waiting, together",
+        "tags": [
+          "outdoor",
+          "couples"
+        ]
+      },
+      {
+        "image": "maternity_20",
+        "width": 560,
+        "height": 373,
+        "caption": "Mother on a motorcycle",
+        "tags": [
+          "outdoor",
+          "black-and-white"
+        ]
+      },
+      {
+        "image": "maternity_31",
+        "width": 560,
+        "height": 840,
+        "caption": "Emerald in the dark",
+        "tags": [
+          "indoor"
+        ]
+      },
+      {
+        "image": "maternity_42",
+        "width": 560,
+        "height": 840,
+        "caption": "Hands in a heart",
+        "tags": [
+          "indoor",
+          "couples"
+        ]
+      },
+      {
+        "image": "maternity_02",
+        "width": 560,
+        "height": 373,
+        "caption": "Straw hat at golden hour",
+        "tags": [
+          "outdoor"
+        ]
+      },
+      {
+        "image": "maternity_45",
+        "width": 560,
+        "height": 374,
+        "caption": "Lost in red tulle",
+        "tags": [
+          "indoor"
+        ],
+        "crop": 65
+      },
+      {
+        "image": "maternity_57",
+        "width": 560,
+        "height": 840,
+        "caption": "Yellow on yellow",
+        "tags": [
+          "indoor"
+        ]
+      },
+      {
+        "image": "maternity_34",
+        "width": 560,
+        "height": 840,
+        "caption": "The rose cage",
+        "tags": [
+          "indoor"
+        ]
+      },
+      {
+        "image": "maternity_32",
+        "width": 560,
+        "height": 839,
+        "caption": "White lace on teal",
+        "tags": [
+          "indoor"
+        ]
+      },
+      {
+        "image": "maternity_54",
+        "width": 560,
+        "height": 840,
+        "caption": "Rose ruffles, close",
+        "tags": [
+          "indoor"
+        ]
+      },
+      {
+        "image": "maternity_41",
+        "width": 560,
+        "height": 763,
+        "caption": "White linen, blue wall",
+        "tags": [
+          "indoor",
+          "couples"
+        ]
+      }
+    ]
+  }
+}

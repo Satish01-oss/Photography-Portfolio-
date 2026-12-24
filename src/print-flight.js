@@ -13,9 +13,11 @@ export function setupPrintFlight(hero, deck, motion, onReadyChange, resetDeck) {
   layer.setAttribute('aria-hidden', 'true');
   const prints = [...hero.querySelectorAll('.print')].map(source => {
     const card = deck.querySelector('#' + source.dataset.service);
-    const photo = source.querySelector('img').cloneNode();
+    const original = source.querySelector('img');
+    const photo = new Image();
+    photo.alt = '';
     layer.append(photo);
-    return { source, card, photo, frame: card.querySelector('.service-image') };
+    return { source, original, card, photo, frame: card.querySelector('.service-image') };
   });
   // The prints are in corner order in the hero and in service order in the row.
   const lanes = [-.5, .5, -1.5, 1.5];
@@ -23,7 +25,21 @@ export function setupPrintFlight(hero, deck, motion, onReadyChange, resetDeck) {
   const section = deck.closest('section');
   let frameRequest = 0;
   let interrupted = false;
+  let imagesReady = false;
   let ready = true;
+
+  // Reuse the responsive hero images already chosen by the browser. The live
+  // hero and cards remain visible until the moving copies can actually paint.
+  Promise.all(prints.map(async ({ original, photo }) => {
+    await original.decode();
+    photo.src = original.currentSrc || original.src;
+    await photo.decode();
+  })).then(() => {
+    imagesReady = true;
+    update();
+  }).catch(() => {
+    // A failed media request should never hide the underlying catalogue.
+  });
 
   function setReady(next) {
     if (ready === next) return;
@@ -49,8 +65,15 @@ export function setupPrintFlight(hero, deck, motion, onReadyChange, resetDeck) {
       interrupted = false;
       if (!homeCard.classList.contains('active') && !section.matches(':focus-within')) resetDeck();
     }
-    const progress = -bounds.top / bounds.height;
-    const enabled = motion.matches && !interrupted && homeCard.classList.contains('active');
+    // The Explore link stops at the catalogue's scroll margin. Make the
+    // handoff finish by that point, even in a short landscape viewport.
+    const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const anchorDistance = Math.max(1, bounds.height - margin - padding - 1);
+    const travelDistance = Math.min(bounds.height, anchorDistance / .9);
+    const progress = -bounds.top / travelDistance;
+    if (!imagesReady && progress > .12) interrupted = true;
+    const enabled = imagesReady && motion.matches && !interrupted && homeCard.classList.contains('active');
     if (!enabled || progress >= .9 || progress <= 0) {
       resetLayer();
       setReady(!enabled || progress >= .9);

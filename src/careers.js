@@ -33,6 +33,70 @@ const links = [...document.querySelectorAll('.role-list a')];
 const preview = $('.application-print img');
 const defaultPhoto = preview.src;
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const join = $('.join-studio');
+const stories = join.querySelector('.join-stories');
+const reasons = [...stories.children];
+const joinControls = join.querySelector('.join-controls');
+const joinCount = join.querySelector('.join-count');
+const joinPlay = join.querySelector('.join-play');
+let reasonIndex = 0;
+let playing = motion.matches;
+let inView = false;
+let rotation;
+
+function showReason(index) {
+  reasonIndex = (index + reasons.length) % reasons.length;
+  reasons.forEach((reason, position) => {
+    reason.classList.toggle('is-active', position === reasonIndex);
+  });
+  joinCount.textContent = (reasonIndex + 1) + ' / ' + reasons.length;
+  if (motion.matches) reasons[reasonIndex].animate(
+    [{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none' }],
+    { duration: 300, easing: 'ease-out' }
+  );
+}
+
+function updateRotation() {
+  clearInterval(rotation);
+  const active = playing && motion.matches;
+  joinPlay.hidden = !motion.matches;
+  joinPlay.textContent = active ? 'Pause rotation' : 'Start rotation';
+  joinCount.setAttribute('aria-live', active ? 'off' : 'polite');
+  const hovering = matchMedia('(hover: hover)').matches && join.matches(':hover');
+  if (active && inView && !document.hidden && !hovering) {
+    rotation = setInterval(() => showReason(reasonIndex + 1), 6500);
+  }
+}
+
+stories.classList.add('is-rotating');
+joinControls.hidden = false;
+showReason(0);
+joinControls.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  playing = button === joinPlay ? !playing : false;
+  updateRotation();
+  if (button !== joinPlay) showReason(reasonIndex + Number(button.dataset.joinStep));
+});
+join.addEventListener('focusin', event => {
+  // A pointer click on Pause will toggle playback in the click handler.
+  if (join.contains(event.relatedTarget) || !event.target.matches(':focus-visible')) return;
+  playing = false;
+  updateRotation();
+});
+join.addEventListener('pointerenter', updateRotation);
+join.addEventListener('pointerleave', updateRotation);
+document.addEventListener('visibilitychange', updateRotation);
+motion.addEventListener('change', () => {
+  playing = false;
+  for (const reason of reasons) reason.getAnimations().forEach(animation => animation.cancel());
+  updateRotation();
+});
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  updateRotation();
+}, { threshold: .25 }).observe(join);
+
 function previewRole() {
   const role = links.find(link => link.querySelector('h3').textContent === $('#role').value);
   const src = role?.querySelector('img').src || defaultPhoto;
@@ -86,10 +150,21 @@ function showErrors(next) {
   }
 }
 form.noValidate = true;
+const fields = form.querySelector('fieldset');
 if (location.protocol === 'file:') {
   status.innerHTML = '<a href="http://127.0.0.1:3000/careers/#application">Open the local site to upload your résumé</a>';
+} else if (['127.0.0.1', 'localhost'].includes(location.hostname)) {
+  fields.disabled = submit.disabled = false;
 } else {
-  submit.disabled = false;
+  // The draft server is the only configured receiver. Never post applicant data to a static host.
+  fields.hidden = submit.hidden = true;
+  $('#availability').textContent = hiring ? 'We’re hiring in Hyderabad.' : 'We have no current openings.';
+  $('#availability + p').textContent = 'Tell us which role interests you when you contact the studio.';
+  $('.roles-copy p').textContent = 'Choose a role to learn about openings.';
+  for (const link of document.querySelectorAll('a[href="#application"]:is(.text-link, .detail-link)')) {
+    link.firstChild.textContent = 'Check openings ';
+  }
+  status.innerHTML = 'Online applications are currently closed. <a class="btn btn-solid" href="../contact/?session=general#inquiry">Ask about openings</a>';
 }
 form.addEventListener('input', event => {
   if (messages[event.target.name]) {
@@ -137,7 +212,6 @@ form.addEventListener('submit', async event => {
   status.textContent = '';
   showErrors(issues);
   if (!errors.hidden) return errors.focus();
-  const fields = form.querySelector('fieldset');
   fields.disabled = submit.disabled = true;
   status.textContent = 'Uploading your résumé…';
   try {

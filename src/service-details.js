@@ -37,4 +37,8 @@ export const serviceDetails = {
     options: ['Homes and villas', 'Hotels and commercial properties', 'Interior photography and walkthrough films'],
     note: 'Send the property type, location and the rooms or features you want to highlight.',
   },
+  cinematography: {
+    options: ['Wedding films', 'Brand films', 'Music video production'],
+    note: 'Tell us about your project, where it will be filmed and what you would like to deliver.',
+  },
 };

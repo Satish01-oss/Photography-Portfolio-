@@ -11,15 +11,18 @@ const award = document.querySelector('.certificate');
 const print = document.querySelector('.certificate-print');
 setupNavigation(header);
 const scene = document.querySelector('.portfolio-scene');
+let awardSequence = null;
 // Switch the header to a light surface as the photograph clears it.
 function syncHeader() {
-  const pinned = honours.classList.contains('animated');
-  // A restored scroll position can skip the animation callbacks on first load.
-  const inAward = pinned && scrollY > (honours.offsetHeight - opening.offsetHeight) * .46;
+  const pinned = awardSequence !== null;
+  // Follow the rendered playhead because the scrub can trail rapid scrolling.
+  const progress = awardSequence?.progress() ?? 0;
+  const inAward = pinned && progress >= .46;
   opening.inert = inAward;
   award.inert = pinned && !inAward;
-  const overPhoto = scrollY < (pinned
-    ? opening.offsetHeight * .15 : opening.offsetHeight - header.offsetHeight);
+  const overPhoto = pinned
+    ? progress < .20
+    : opening.getBoundingClientRect().bottom > header.offsetHeight;
   header.classList.toggle('dark', overPhoto);
   header.classList.toggle('scrolled', !overPhoto);
 }
@@ -53,7 +56,9 @@ media.add('(prefers-reduced-motion: no-preference)', () => {
   });
 });
 
-media.add('(prefers-reduced-motion: no-preference) and (min-height: 630px)', () => {
+const pinnedMotion = '(prefers-reduced-motion: no-preference) and (min-height: 630px), '
+  + '(prefers-reduced-motion: no-preference) and (min-height: 560px) and (max-width: 820px) and (orientation: portrait)';
+media.add(pinnedMotion, () => {
   honours.classList.add('animated');
   const startLink = opening.querySelector('a');
   // Keep native fragment navigation aimed at the end of the sticky scene.
@@ -62,14 +67,22 @@ media.add('(prefers-reduced-motion: no-preference) and (min-height: 630px)', () 
   anchor.id = 'recognition';
   anchor.className = 'recognition-stop';
   honours.prepend(anchor);
-  const target = () => Math.max(0, honours.offsetHeight - honours.querySelector('.honours-stage').offsetHeight);
+  const stage = honours.querySelector('.honours-stage');
+  const distance = () => honours.offsetHeight - stage.offsetHeight;
+  const target = () => Math.round(honours.getBoundingClientRect().top + window.scrollY + distance());
   let focusAfterJump = false;
+  function settleFocus() {
+    if (!focusAfterJump || (awardSequence?.progress() ?? 0) <= .94) return;
+    focusAfterJump = false;
+    award.querySelector('a').focus({ preventScroll: true });
+  }
   function jumpToAward(event) {
     if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
     event?.preventDefault();
     focusAfterJump = event?.detail === 0;
     if (location.hash !== '#recognition') history.pushState(null, '', '#recognition');
     window.scrollTo({top:target(),behavior:event ? 'smooth' : 'instant'});
+    settleFocus();
   }
   function followHash() {
     if (location.hash === '#recognition') jumpToAward();
@@ -78,21 +91,19 @@ media.add('(prefers-reduced-motion: no-preference) and (min-height: 630px)', () 
   startLink.addEventListener('click', jumpToAward);
   window.addEventListener('hashchange',followHash);
   const copy = opening.querySelector('.award-copy');
-  const sequence = gsap.timeline({
+  awardSequence = gsap.timeline({
     defaults: {ease:'power2.inOut'},
     scrollTrigger: {
-      trigger: honours, start:'top top', end:'bottom bottom', scrub: .32,
+      trigger: honours, start:'top top', end: () => '+=' + distance(), scrub: .32,
       invalidateOnRefresh: true
     },
     onUpdate() {
-      if (focusAfterJump && this.progress() > .94) {
-        focusAfterJump = false;
-        award.querySelector('a').focus({preventScroll: true});
-      }
+      syncHeader();
+      settleFocus();
     }
   });
   // Move all three portraits as one to reveal the certificate.
-  sequence
+  awardSequence
     .to(copy, { y: -42, autoAlpha: 0, duration: .27 }, 0)
     .to(scene, { scale: 1.08, duration: .66 }, 0)
     .fromTo(scene, { clipPath: 'inset(0% 0% 0% 0%)' },
@@ -110,6 +121,7 @@ media.add('(prefers-reduced-motion: no-preference) and (min-height: 630px)', () 
   if (document.readyState === 'complete') followOnLoad();
   else window.addEventListener('load', followOnLoad, { once: true });
   return () => {
+    awardSequence = null;
     window.removeEventListener('load', followOnLoad);
     anchor.remove();
     award.id = 'recognition';
@@ -120,22 +132,50 @@ media.add('(prefers-reduced-motion: no-preference) and (min-height: 630px)', () 
   };
 });
 
-// Native dialog handles keyboard focus and Escape.
+// Desktop and phone show the same certificate, loaded when requested.
 const proof = document.querySelector('.proof');
-document.querySelectorAll('[data-enlarge]').forEach(link => {
+const proofLinks = [...document.querySelectorAll('[data-enlarge]')];
+const certificates = [...new Map(proofLinks.map(link => [link.href, link])).values()];
+const proofImage = proof.querySelector('img');
+const proofCaption = proof.querySelector('figcaption');
+const proofPaging = proof.querySelector('.proof-paging');
+let proofIndex = 0;
+let proofOpener;
+function showCertificate(index) {
+  proofIndex = (index + certificates.length) % certificates.length;
+  const link = certificates[proofIndex];
+  proofImage.src = link.href;
+  proofCaption.textContent = link.dataset.enlarge;
+  proofPaging.querySelector('span').textContent = (proofIndex + 1) + ' / ' + certificates.length;
+}
+proofPaging.hidden = certificates.length < 2;
+for (const link of proofLinks) {
+  if (typeof proof.showModal !== 'function') break;
+  link.setAttribute('aria-haspopup', 'dialog');
   link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    proofOpener = link;
+    showCertificate(certificates.findIndex(certificate => certificate.href === link.href));
     proof.showModal();
   });
+}
+proofPaging.querySelectorAll('button').forEach((button, index) => {
+  button.addEventListener('click', () => showCertificate(proofIndex + (index === 0 ? -1 : 1)));
 });
-proof.querySelector('button').addEventListener('click', () => proof.close());
+proof.querySelector('.proof-close').addEventListener('click', () => proof.close());
+proof.addEventListener('keydown', event => {
+  if (certificates.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+  event.preventDefault();
+  showCertificate(proofIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+});
+proof.addEventListener('close', () => proofOpener?.focus({ preventScroll: true }));
 proof.addEventListener('click', event => {
   if (event.target === proof) proof.close();
 });
 
 const controls = document.querySelector('.quote-controls');
-const quotes = [...document.querySelectorAll('.quotes blockquote')];
+const quotes = [...document.querySelectorAll('.quotes > figure')];
 let active = 0;
 function selectQuote(index) {
   active = (index + quotes.length) % quotes.length;

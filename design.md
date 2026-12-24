@@ -53,7 +53,7 @@ The following table, navigation notes and page studies preserve the original des
 
 ### Navigation and entry points
 
-- **Home today.** The transparent header overlays the page, with a blurred backdrop after scrolling. Shashiclicks sits at left, followed by Home, Services, Awards, Gear, Blog, Careers and Contact. The outlined Book a shoot button opens WhatsApp. Home and the wordmark return to the top. Home’s Contact link reaches the footer, with a Contact us link to the full page. Inner headers link directly to Contact. Mark the current page with a persistent underline and `aria-current="page"`.
+- **Home today.** The transparent header overlays the page, with a blurred backdrop after scrolling. Shashiclicks® sits at left, followed by Home, Services, Awards, Gear, Blog, Careers and Contact. The outlined Book a shoot button opens WhatsApp. Home and the wordmark return to the top. Home’s Contact link reaches the footer, with a Contact us link to the full page. Inner headers link directly to Contact. Mark the current page with a persistent underline and `aria-current="page"`.
 - **Services navigation.** Services links directly to the top of the catalogue page on desktop and inside Menu. Awards opens the recognition page. Gear opens the equipment page. Blog opens The Journal. Careers opens directly on inner pages. The Home Careers menu offers the application and studio email.
 - **Compact layout.** Through 1100 px, keep the wordmark, Menu and booking action visible. The pale list drops below the header. The toggle changes to Close and each topic expands inline. Escape closes the innermost disclosure and restores focus. Tapping outside, following a link or crossing the breakpoint closes the menu.
 - **Inner pages.** Reuse the same navigation order, active underline, compact layout and booking action. Link the wordmark to `/` and use the selected session in WhatsApp when known.
@@ -75,7 +75,7 @@ All layouts below the Home entry are proposed. The sequences describe the order 
 
 The wall pairs search with category filters and a masonry gallery. The studio statement leads to Neelam’s wide portrait and Shashi’s lower portrait, a right-aligned client quotation, Studio and Our Process. The original photo dialog offers related images and a WhatsApp request tied to the photo title.
 
-**[Home footer](site/index.html#contact).** Aim for half the viewport with a minimum height of `min(50svh, 680px)`. Let the content expand when needed. On burgundy, group the booking invitation, Explore links, studio address and contact details in four columns. Through 880 px, put booking and navigation above two columns of details. Place the copyright, model credit and Back to top above a large Hanken Grotesk 800 wordmark. It fades from cream through rose into burgundy. The wordmark is decorative branding and all contact information remains in plain text.
+**[Home footer](site/index.html#contact).** Aim for half the viewport with a minimum height of `min(50svh, 680px)`. Let the content expand when needed. On burgundy, group the booking invitation, Explore links, studio address and contact details in four columns. Through 880 px, put booking and navigation above two columns of details. Place the copyright, model credit and Back to top above a large Hanken Grotesk 800 wordmark. It fades from cream through rose into burgundy. The wordmark is decorative branding and all contact information remains in plain text. Compare the current red with two muted burgundies in the [footer colour preview](footer-preview.html).
 
 **Preservation check.** Keep the same order, anchor targets, timing, image crops, mobile controls and existing reduced-motion path. Keep all inner-page heading, form and motion rules scoped to those pages.
 
@@ -153,7 +153,7 @@ The wall pairs search with category filters and a masonry gallery. The studio st
 
 ### 8. Contact · Reach the team
 
-**Opening.** Pair the sky surface and Ibarra Real Nova headline with a burgundy paper envelope, gold aperture seal and two studio photographs. At 560 px high and above, ScrollTrigger moves the pocket down as a print lifts and rotates into the cream enquiry form. A burgundy wash fills the background. Keep the sequence reversible. On mobile, stack the envelope below the title and place contact options above the form. Short screens and reduced motion keep the sections in normal flow.
+**Opening.** Pair the sky surface and Ibarra Real Nova headline with a burgundy paper envelope, gold seal with the studio’s registered logo and two studio photographs. At 560 px high and above, ScrollTrigger moves the pocket down as a print lifts and rotates into the cream enquiry form. A burgundy wash fills the background. Keep the sequence reversible. On mobile, stack the envelope below the title and place contact options above the form. Short screens and reduced motion keep the sections in normal flow.
 
 **Enquiry.** Collect name, mobile number, email, session and message. Show errors at the fields, allow editing, and let the visitor choose WhatsApp or email after review. The app handles the final send. The session query accepts Services card IDs.
 
@@ -297,6 +297,8 @@ Use the photographs, alignment and changes in spacing to group content. Keep art
 
 ### Gallery and image viewer
 
+**Service galleries** use an ink-coloured viewer with the image centred above the caption and two actions, **Copy photo link** and **Ask on WhatsApp**. Keep previous, count, next and close controls above the image. Allow horizontal swipes within the selected filter and retain vertical scrolling and pinch zoom. Keep the thumbnail visible during loading or a retry. The following wall and side-panel layout belongs to Home.
+
 Keep image proportions from [the photo catalogue](src/photos.js). Small WebP files come from `site/img/s/`, large files from `site/img/l/`. Each photo record supplies its file stem, category, title, ratio and placeholder colour. Let the small image remain visible while the large version decodes. Use a readable caption alongside a photo when touch users need the information.
 
 - **Tiles.** Use 12 px corners on desktop and 10 px through 820 px. On hover the image scales to 1.045 inside its frame. The image title appears over a lower gradient. Provide equivalent keyboard access.
@@ -418,6 +420,8 @@ The cover draws on [MotionSites’ Kessler](https://motionsites.ai/design/vision
 Use the shared navigation and footer, a sky hero with a portfolio image or certificate, Ibarra Real Nova titles and a link back to the section. Stack the copy and image on smaller screens. Animate the hero image when motion is enabled and keep all text and links available in the static layout. Service pages link directly to WhatsApp with the specific session named. The Recognition page links to the original certificate image. Testimonials shows all three published quotes together.
 
 ### Careers
+
+“Why join us?” pairs a sky background with a cream story panel. The five draft reasons use previous, next and pause buttons. Focus pauses rotation, reduced-motion mode uses manual navigation, and all reasons remain readable without JavaScript.
 
 [Work with us](site/careers/index.html) opens on a sky gradient with a centred Ibarra Real Nova headline and burgundy italic emphasis. Four portfolio prints surround the existing generated photographer image. Explore roles moves to the cards. Apply now skips to the form.
 

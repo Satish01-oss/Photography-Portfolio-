@@ -10,17 +10,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&family=Ibarra+Real+Nova:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=17">
+<link rel="stylesheet" href="../css/style.css?v=19">
 <link rel="stylesheet" href="../css/home-sections.css?v=4">
-<link rel="stylesheet" href="../css/contact.css?v=1">
+<link rel="stylesheet" href="../css/contact.css?v=2">
 <script defer src="../js/contact.js?v=1"></script>
 <link rel="stylesheet" href="../css/editions.css">
+<!-- search:start -->
+<link rel="canonical" href="https://shashiclicks.com/contact/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact us | Shashiclicks">
+<meta property="og:description" content="Plan a shoot with Shashiclicks, find our Madinaguda studio in Hyderabad and read our booking, privacy, warranty and cookie policies.">
+<meta property="og:url" content="https://shashiclicks.com/contact/">
+<meta property="og:image" content="https://shashiclicks.com/img/shashiclicks-logo.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","url":"https://shashiclicks.com/contact/","name":"Contact us | Shashiclicks","description":"Plan a shoot with Shashiclicks, find our Madinaguda studio in Hyderabad and read our booking, privacy, warranty and cookie policies.","publisher":{"@type":"Organization","name":"Shashiclicks","url":"https://shashiclicks.com/","logo":"https://shashiclicks.com/img/shashiclicks-logo.webp"},"mainEntity":{"@type":"LocalBusiness","name":"Shashiclicks","url":"https://shashiclicks.com/","logo":"https://shashiclicks.com/img/shashiclicks-logo.webp","telephone":"+917032857077","email":"contact@shashiclicks.com","address":"3rd Floor, Hifly Capital, Plot 187, Vaishali Nagar Road, Madinaguda, Hyderabad, Telangana 500049"}}</script>
+<!-- search:end -->
 </head>
 <body class="contact-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-bar">
-    <a class="brand" href="../#top">Shashiclicks</a>
+    <a class="brand" href="../#top">Shashiclicks<sup class="brand-mark" aria-hidden="true">®</sup></a>
     <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-pages">Menu</button>
     <nav id="nav-pages" aria-label="Main" data-lenis-prevent>
       <a href="../">Home</a>
@@ -64,7 +73,7 @@
               <div class="fold"></div>
               <span>Shashiclicks</span>
             </div>
-            <div class="seal"><svg><use href="#aperture"/></svg></div>
+            <div class="seal"><img src="../img/shashiclicks-logo.webp" width="360" height="170" alt=""></div>
           </div>
         </div>
       </div>
@@ -89,18 +98,21 @@
           </div>
         </div>
         <div class="note">
-          <form id="contact-form" method="post" aria-label="Studio enquiry">
+          <form id="contact-form" method="post" aria-label="Studio enquiry" aria-describedby="photo-notice">
+            <p id="photo-notice" class="full"><strong>No passport or visa photos.</strong></p>
             <label class="full">Full name<input name="name" autocomplete="name" maxlength="90" required></label>
             <label>Mobile number<input type="tel" name="phone" autocomplete="tel" maxlength="24" required></label>
             <label>Email address<input type="email" name="email" autocomplete="email" maxlength="180" required></label>
             <label class="full">Session
               <select name="session" required>
                 <option value="">Choose a session</option>
-                <option value="maternity">Maternity</option><option value="newborn">Newborn</option>
-                <option value="kids-family">Kids &amp; family</option><option value="grow-with-me">Grow With Me</option>
+                <option value="maternity">Maternity</option><option value="grow-with-me">Grow With Me</option>
+                <option value="newborn">Newborn</option><option value="kids-family">Kids &amp; family</option>
                 <option value="wedding">Wedding &amp; pre-wedding</option><option value="events">Events</option>
                 <option value="personal-branding">Personal branding</option><option value="product">Product &amp; e-commerce</option>
-                <option value="interiors">Interiors &amp; architecture</option><option value="general">General enquiry</option>
+                <option value="interiors">Interiors &amp; architecture</option>
+                <option value="cinematography">Cinematography &amp; video production</option>
+                <option value="general">General enquiry</option>
               </select>
             </label>
             <label class="full">Message<textarea name="message" rows="4" maxlength="600" placeholder="What do you have in mind?" required></textarea></label>
@@ -131,6 +143,7 @@
       <p>Open daily from 10:30 AM to 7 PM IST</p>
       <div class="reach-actions">
         <a class="btn btn-solid" href="https://maps.app.goo.gl/WDTMAMoSoW4rvzPA9" target="_blank" rel="noopener">Get directions <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-line" href="../#studio-tour">View the studio tour <span aria-hidden="true">↗</span></a>
         <button class="plain-link" id="copy-address" hidden>Copy address</button>
       </div>
       <p id="copy-status" role="status"></p>

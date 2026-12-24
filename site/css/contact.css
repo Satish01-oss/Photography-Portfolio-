@@ -46,7 +46,8 @@
 .pocket::after { opacity:.2; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.89' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h140v140H0z'/%3E%3C/svg%3E"); }
 .pocket span { position:absolute; bottom:9%; left:0; width:100%; text-align:center; color:#f8dab0; font:italic 400 clamp(1rem,min(2.55vw,4svh),3rem)/1 var(--serif); text-shadow:0 1px 2px #43020b; }
 .seal { position:absolute; left:42%; top:38%; width:16%; aspect-ratio:1; border-radius:50% 47% 51% 49%; display:grid; place-items:center; background:linear-gradient(145deg,#f5ce85,#c88b47 30%,#fcd592 57%,#bc7839 84%); box-shadow:inset 1px 2px 2px #fff0ae,inset -1px -3px 2px #895325,0 3px 7px #400514ac; }
-.seal svg { width:77%; height:77%; color:#875024; filter:drop-shadow(0 1px 0 #ffecb4); }
+.seal::before { content:""; position:absolute; inset:7%; border-radius:inherit; background:radial-gradient(ellipse at 35% 25%,#fff8e4,#e9bf79 85%); box-shadow:0 1px 2px #75401866; }
+.seal img { position:relative; width:78%; height:auto; object-fit:contain; }
 
 /* The form remains in normal flow in the static and reduced-motion layouts. */
 .turning .greeting { position:sticky; top:0; }

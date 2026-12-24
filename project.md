@@ -18,7 +18,7 @@ The transparent Home navbar follows the wireframe order. Services opens `/servic
 | --- | --- |
 | [Home](wireframe.html#home) | Camera and wall → About us → Studio → Our Process → [compact animated footer](site/index.html#contact). Implemented locally. The footer targets half a screen with a gradient Shashiclicks wordmark at the bottom. The shared footer links to Contact and all four policies. |
 | [Services](site/services/index.html) | Explore nine services on upright portrait ID cards. Open a card for session options and WhatsApp enquiries. Compare four illustrated packages, request pricing, drag a centre handle to preview a simulated colour grade and read Why us. The simulated comparison remains for the first draft. Each pricing button opens WhatsApp for a personalised quote. See [Maternity](site/services/maternity/index.html) and [Newborn](site/services/newborn/index.html) for session options and portfolio examples. |
-| [Awards](site/awards/index.html) | See all three portraits together and scroll to the 2026 Certificate of Excellence. Enlarge the certificate, explore both photographers’ awards and browse three client testimonials. The owner approved the main page for the first draft. See [Recognition](site/awards/recognition/index.html) and [Testimonials](site/awards/testimonials/index.html) for separate shareable pages. |
+| [Awards](site/awards/index.html) | See all three portraits together and scroll to the 2026 Certificate of Excellence. Enlarge the certificate, explore both photographers’ awards and browse four linked summaries of public Google reviews. The owner approved the main page for the first draft. See [Recognition](site/awards/recognition/index.html) and [Testimonials](site/awards/testimonials/index.html) for separate shareable pages. |
 | [Gear](site/gear/index.html) | Explore cameras and lenses, enlarge a model, follow a disclosed Amazon India link or explore lighting and studio tools through callouts on an illustrated set. The Gear design is complete for the first draft. |
 | [Blog](site/blog/index.html) | Browse the featured studio guide through a full-screen portrait cover. Every topic and colour card opens the guide at its title with the selected photo. The standalone article also starts at the beginning. The first article adapts the [studio’s published maternity guide](https://shashiclicks.com/blog/). |
 | [Careers](site/careers/index.html) | Scroll through the opening photo fan to choose one of four role cards, or jump directly to the application. Submit details and a résumé on the local preview. Future openings are selected pending studio confirmation. Portfolio links become required when hiring. Production review and notifications remain open. |
@@ -32,10 +32,16 @@ The six inner pages have seven more sections. Keep Home and the supporting pages
 
 - [Services booking questions](site/services/index.html#questions) cover reservations, styling, quotes and arrival.
 - [Selected work](site/awards/index.html#studies) groups three portraits in a single expandable gallery. The images illustrate the studio’s work without claiming individual prizes.
-- [Gear framing](site/gear/index.html#framing) simulates 28, 50 and 70 mm framing using crops of one photograph.
+- [Gear framing](site/gear/index.html#framing) simulates 28, 50 and 70 mm framing using the [same studio photograph](https://shashiclicks.com/wp-content/uploads/2021/02/IMG_3965.jpg). The 1059 × 651 published original was resampled into 1920 px and 3840 px responsive WebP variants for cleaner zoom.
 - [Journal colours](site/blog/index.html#colours) opens the maternity guide at the beginning with the chosen portrait. The [preparation checklist](site/blog/index.html#session-notes) is for the current visit. No new posts or saved profiles are implied.
 - [Portfolio tips](site/careers/index.html#portfolio-notes) offer advice without changing application requirements.
 - [Follow the studio](site/contact/index.html#social) gives direct links to Instagram, YouTube and Facebook. Live feeds remain separate.
+
+### Client revision progress
+
+The Services carousel starts with Maternity, Grow With Me and Newborn. The [Maternity pilot](site/services/maternity/index.html#gallery) uses 15 photographs from the existing draft. It has shareable filters, a full-size viewer and a WhatsApp quote message that includes the shared gallery. The other galleries and the final Maternity selection await the studio’s assets. Contact now links directly to the studio tour and shows the notice about passport and visa photos.
+
+Awards and Testimonials show four summaries of published Google reviews. Each summary links to the individual review. View all reviews opens the Reviews tab for the studio’s Hifly Capital location. The [review source index](https://wanderlog.com/place/details/4646409/shashiclicks) connects the reviewer names to their original Google links. No live review feed is required.
 
 ### Gear references
 
@@ -118,6 +124,30 @@ The workflow below comes from “SC 2” on pages 5 and 6 of the brief. The owne
 - **SEO and migration** — Add page-specific metadata, image alt text, and appropriate schema markup. Inventory old website URLs and map each to its new destination with a permanent HTTP 301 redirect. Generate an XML sitemap and submit it in Google Search Console at launch.
 - **Technology** — Select a stack that supports the multi-page site, editable content, media performance, secure forms and uploads, and the required integrations.
 
+## Launch URL map
+
+The [current studio navigation](https://shashiclicks.com/) is the starting inventory for migration. Keep the existing paths for Home (including About), Services, Gear, Blog, Careers and Contact. Review the site's CMS export and Search Console landing pages for unlisted links before switching domains.
+
+| Existing path | Proposed destination |
+| --- | --- |
+| /maternity-photos-hyderabad/ | /services/maternity/#gallery |
+| /newborn-photography-hyderabad/ | /services/newborn/ |
+| /infant-toddler-photography-hyderabad/ | /services/#grow-with-me |
+| /kids-photography-hyderabad/, /sibling-photography-hyderabad/, /family-photography-hyderabad/ | /services/#kids-family |
+| /event-photography-hyderabad/ | /services/#events |
+| /wedding-photography-hyderabad/, /pre-post-wedding-photography-hyderabad/ | /services/#wedding |
+| /professional-headshot-hyderabad/, /fashion-portfolio-photography/ | /services/#personal-branding |
+| /product-photography-hyderabad/ | /services/#product |
+| /interior-walkthrough/ | /services/#interiors |
+| /pricing/ | /services/#pricing |
+| /testimonials/ | /awards/testimonials/ |
+| /legal/ | /contact/#legal |
+
+- Keep /privacy-policy/, /terms-conditions/, /warranty-policy/ and /cookie-policy/ available as full documents. The Contact readers link to those paths. Redirecting them to their own summaries would break the readers.
+- Preserve /matrimony-hyderabad/ and /shoot-locations/ pending equivalent content. Keep /video/ available until /services/cinematography/#films is live.
+- The old /blog/ article is credited in the maternity guide. Archive the original or update its source link before replacing the old blog.
+- Prefer the final gallery page over a card anchor when it is ready. Confirm the target origin and apply the approved 301 rules on the client's host at cutover. Check the destination in a browser, including its fragment and any tracking parameters. Validate [the generated sitemap](site/sitemap.xml) and submit it after the live routes pass.
+
 ## Recommended additions from the brief
 
 - Automatically compress large photos and deliver WebP with lazy loading. Reuse suitable existing WebP assets and extend the workflow to new uploads.
@@ -171,12 +201,12 @@ Once the stack is selected, use its project conventions to place the following i
 - Confirm the nine gear entries, image rights, lighting and studio models, Nikon listing and affiliate tracking before publication.
 - Supply approved profiles, service copy and terms, studio details, public contact information, FAQs, workshop information, gear details, awards, review media, and legal copy. Provide approved photo and video assets, including a showreel or slider images, studio walkthrough, service videos, and paired editing samples.
 - Confirm package descriptions and WhatsApp contact details. Confirm recipients for each form, the WhatsApp and email delivery accounts, and how submitted leads, portfolios, and resumes should be stored and retained.
-- Confirm the CMS and hosting setup, admin access, optional proofing scope, chatbot knowledge sources and lead handoff, and the accounts or identifiers for Instagram, Pinterest, Google Reviews, Maps, Google Search Console, GA4, and Meta Pixel.
+- Confirm the publishing workflow and admin access, optional proofing scope, chatbot knowledge sources and lead handoff, and the accounts or identifiers for Instagram, Pinterest, Google Reviews, Maps, Google Search Console, GA4, and Meta Pixel. The studio already has hosting.
 - Collect legacy URLs and verify their replacement destinations with the site owner before migration.
 
 ## Implementation and verification checklist
 
-The [interactive checklist](website-checklist.html) records the individual checks. This summary separates local review from approval to launch.
+The [final publishing checklist](website-checklist.html) puts the client revisions in work order and keeps the earlier review checks as a reference. Start with Contact, branding and service order while collecting approved assets. The improved 28 mm, 50 mm and 70 mm simulation is ready for launch using the existing photo. Test the Maternity gallery before rolling out the remaining eight photo galleries and the Cinematography & Video Production portfolio. Resolve publishing access, Careers delivery and outstanding studio approvals before publishing.
 
 ### First draft verified locally
 
@@ -189,8 +219,17 @@ The [interactive checklist](website-checklist.html) records the individual check
 
 ### Client review and launch work
 
-- [ ] Resolve retention wording. Approve policies, content, portfolio permissions, gear listings and affiliate tracking. Obtain final studio media and matched comparison images.
+The [copy-ready studio handoff](client-handoff.md) lists media, approvals, operational choices and launch access. The gallery build reads [the photo catalogue](content/service-galleries.json). The Awards page accepts additional certificate links with a title in `data-enlarge`. Careers has a rotating five-reason draft for studio review.
+
+The [maintainer content workflow](README.md#updating-approved-content) prepares service pages and gallery links, the film card and portfolio, Journal articles and cards, and updates to Gear and the focal-length comparison. The studio's approved material and self-service editing decisions are still part of the launch handoff.
+
+- [x] Add Shashiclicks® to the shared navigation. Use the studio’s [published logo](https://shashiclicks.com/) as a local WebP on the Contact envelope seal. Verify the studio-tour link and the passport and visa photo notice.
+- [x] Verify the opening service cards with keyboard and phone swipe. Maternity comes first, followed by Grow With Me and Newborn.
+- [x] Prepare a [footer colour preview](footer-preview.html) with the current red and two muted alternatives.
+- [ ] Record Neelam’s preferred footer colour and apply any approved change to the shared footer.
+
+- [ ] Resolve retention wording. Approve policies, content, portfolio permissions, gear listings and affiliate tracking. Obtain final studio media and approved service before-and-after pairs.
 - [ ] Agree on workshop placement and registration, any additional service media or FAQs, review feeds and social features. Confirm vacancy status and recipients.
 - [ ] Set up secure editorial access, production application storage, screening and staff review. Verify production forms and agreed notifications.
 - [ ] Complete agreed integrations and repeat accessibility, browser, device and performance checks with approved content.
-- [ ] Verify metadata, redirects, sitemap, hosting, HTTPS, backups and approved analytics. Complete training and sign-off. Submit the sitemap on launch.
+- [ ] Verify metadata, redirects, sitemap, HTTPS, backups and approved analytics on the studio’s production site. Complete training and sign-off. Publish on the studio’s existing hosting and submit the sitemap.

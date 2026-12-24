@@ -89,13 +89,16 @@ const modal = document.querySelector('.guide-modal');
 const photo = modal.querySelector('.guide-photo img');
 const pages = modal.querySelector('.guide-pages');
 const spread = modal.querySelector('.guide-spread');
+const featured = document.createDocumentFragment();
+featured.append(...[...pages.childNodes].map(node => node.cloneNode(true)));
 let opener;
 
-function openGuide(link) {
+function openGuide(link, post) {
   opener = link;
   const portrait = link.querySelector('img') || portraits[selected];
-  photo.src = portrait.src.replace('/img/s/', '/img/l/');
-  photo.alt = portrait.alt;
+  photo.src = post ? link.dataset.cover : portrait.src.replace('/img/s/', '/img/l/');
+  photo.alt = post ? link.dataset.coverAlt : portrait.alt;
+  pages.replaceChildren((post?.content || featured).cloneNode(true));
   modal.showModal();
   // Phones scroll the whole spread. Wider layouts scroll just the text.
   // Reset both after the dialog has its layout, including after a resize.
@@ -108,12 +111,14 @@ function openGuide(link) {
 }
 
 if (typeof modal.showModal === 'function') {
-  for (const link of document.querySelectorAll('[data-read]')) {
+  for (const link of document.querySelectorAll('[data-read], [data-post]')) {
+    const post = link.dataset.post ? document.getElementById('journal-' + link.dataset.post) : null;
+    if (link.dataset.post && !post) continue;
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      openGuide(link);
+      openGuide(link, post);
     });
   }
   modal.addEventListener('click', event => {

@@ -49,6 +49,7 @@ function setupDeck() {
   const dialogPage = dialog.querySelector('.service-dialog-page');
   const detailsButtons = cards.map(card => card.querySelector('.service-details'));
   const inquiryLinks = cards.map(card => card.querySelector('.service-inquiry'));
+  const galleryLinks = cards.map(card => card.querySelector('.service-gallery-link'));
   let current = 0;
   let rotating = motion.matches;
   let visible = false;
@@ -78,6 +79,7 @@ function setupDeck() {
       card.classList.toggle('active', slot === 0);
       detailsButtons[i].tabIndex = slot === 0 ? 0 : -1;
       inquiryLinks[i].tabIndex = slot === 0 ? 0 : -1;
+      if (galleryLinks[i]) galleryLinks[i].tabIndex = slot === 0 ? 0 : -1;
     });
     count.textContent = String(current + 1).padStart(2, '0') + ' / ' + total;
     if (manual) status.textContent = cards[current].querySelector('h3').textContent + ', ' + (current + 1) + ' of ' + total;
@@ -102,8 +104,14 @@ function setupDeck() {
     dialogPhoto.alt = photo.alt;
     dialogNote.textContent = details.note;
     dialogLink.href = inquiryLinks[index].href;
-    dialogPage.hidden = !details.page;
-    if (details.page) dialogPage.href = details.page;
+    const portfolio = card.querySelector('.service-gallery-link');
+    const page = portfolio?.href || details.page;
+    dialogPage.hidden = !page;
+    if (page) {
+      dialogPage.href = page;
+      dialogPage.querySelector('.service-dialog-page-label').textContent =
+        portfolio?.querySelector('.gallery-label')?.textContent || details.pageLabel || 'View session page';
+    }
     dialogOptions.replaceChildren(...details.options.map(option => {
       const item = document.createElement('li');
       item.textContent = option;
@@ -160,7 +168,7 @@ function setupDeck() {
       event.preventDefault();
       return;
     }
-    if (event.target.closest('.service-inquiry')) return;
+    if (event.target.closest('.service-inquiry, .service-gallery-link')) return;
     const card = event.target.closest('.service-card');
     if (card) openDetails(card);
   });
@@ -176,7 +184,7 @@ function setupDeck() {
   deck.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     suppressClick = false;
-    if (event.target.closest('.service-inquiry') || !event.target.closest('.service-card')) return;
+    if (event.target.closest('.service-inquiry, .service-gallery-link') || !event.target.closest('.service-card')) return;
     pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
     rotating = false;
     schedule();
@@ -263,12 +271,13 @@ function onEnter(selector, play) {
   });
 }
 
-onEnter('.services-section-head h2, .why-copy h2', title => {
+// The print flight already reveals the catalogue heading and controls.
+onEnter('section:not(#catalogue) .services-section-head h2, .why-copy h2', title => {
   enter(title, { clipPath: 'inset(-12% -6% 100%)', transform: 'translateY(16px)', opacity: .55 },
     { to: { clipPath: 'inset(-12% -6% -18%)' } });
 });
 
-onEnter('.services-section-head p, .why-copy > p, .deck-controls', item => {
+onEnter('section:not(#catalogue) .services-section-head p, .why-copy > p', item => {
   enter(item, { transform: 'translateY(12px)', opacity: .6 }, { duration: 640, delay: 70 });
 });
 

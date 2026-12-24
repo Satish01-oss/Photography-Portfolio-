@@ -76,8 +76,12 @@
 .lens-study { background:#e2ebed; }
 .lens-screen { position:relative; overflow:hidden; aspect-ratio:2.25; border-radius:5px; background:var(--ink); }
 .lens-screen img { object-position:60% 52%; transform-origin:66% 14%; }
-.lens-demo:has(label:nth-child(2) :checked) img { transform:scale(1.786); }
-.lens-demo:has(label:nth-child(3) :checked) img { transform:scale(2.5); }
+.lens-demo:not(.lens-photos):has([value="50"]:checked) img { transform:scale(1.786); }
+.lens-demo:not(.lens-photos):has([value="70"]:checked) img { transform:scale(2.5); }
+.lens-photos .lens-screen img { display: none; object-position: center; }
+.lens-photos:has([value="28"]:checked) [data-focal-length="28"],
+.lens-photos:has([value="50"]:checked) [data-focal-length="50"],
+.lens-photos:has([value="70"]:checked) [data-focal-length="70"] { display: block; }
 .lens-guides {
   position:absolute; inset:6% 4%; border:2px solid #fff;
   --ends: #000 28px, transparent 28px calc(100% - 28px), #000 calc(100% - 28px);

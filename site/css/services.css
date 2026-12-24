@@ -190,6 +190,18 @@
 .services-catalogue .services-section-head { opacity: var(--heading-reveal, 1); }
 .services-cards.awaiting-prints .service-image img { opacity: 0; }
 .service-copy { display: flex; flex-direction: column; flex: 1; padding-top: 21px; }
+.service-gallery-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 7px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--red);
+  text-underline-offset: .22em;
+}
 .services-page .service-card h3 { font-size: clamp(2rem, 2.7vw, 2.5rem); line-height: 1; }
 .service-copy p { margin: 10px 0 22px; color: var(--soft); line-height: 1.4; font-size: 1rem; text-wrap: pretty; }
 .service-inquiry, .film-link {
@@ -248,7 +260,7 @@
 .service-details:is(:hover, :active) { text-decoration: underline; text-underline-offset: 4px; }
 .service-card:has(.service-details:focus-visible) { outline: 2px solid var(--red); outline-offset: 4px; }
 .service-inquiry { order: 2; position: relative; z-index: 2; }
-.is-deck .service-card:not(.active) .service-inquiry { pointer-events: none; }
+.is-deck .service-card:not(.active) :is(.service-inquiry, .service-gallery-link) { pointer-events: none; }
 
 .services-cards.is-deck {
   --card-gap: clamp(12px, 1.7vw, 28px);
